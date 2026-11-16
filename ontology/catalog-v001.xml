@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Resolves owl:imports to local copies (used automatically by Protege and ROBOT). -->
+<catalog prefer="public" xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
+    <uri name="http://purl.org/ppeo/PPEO.owl" uri="imports/PPEO.owl"/>
+    <uri name="http://www.w3.org/ns/sosa/" uri="imports/sosa.ttl"/>
+    <uri name="http://www.w3.org/ns/ssn/" uri="imports/ssn.ttl"/>
+    <uri name="http://www.w3.org/ns/ssn/systems/" uri="imports/ssn-system.ttl"/>
+</catalog>

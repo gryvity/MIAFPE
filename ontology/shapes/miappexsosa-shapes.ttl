@@ -1,0 +1,200 @@
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix mxs:   <https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#> .
+@prefix mxsh:  <https://github.com/gryvity/MIAFPE/tree/master/shapes/miappexsosa-shapes.ttl#> .
+@prefix ppeo:  <http://purl.org/ppeo/PPEO.owl#> .
+@prefix sosa:  <http://www.w3.org/ns/sosa/> .
+@prefix ssn:   <http://www.w3.org/ns/ssn/> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+
+# MIAFPE profile constraints (closed world). Cardinalities follow the MIAFPE template
+# (MIAFPE_Ontodesign.xlsx, sheet "Entities"). Where PPEO is stricter than the template the
+# PPEO rule is kept as sh:Warning, so data stays MIAPPE-compatible without blocking entry.
+# Validate WITHOUT inference, with the ontology mixed in for class targeting, e.g.
+#   pyshacl -s miappexsosa-shapes.ttl -e merged-ontology.ttl -i none -w data.ttl
+# Sub-properties are handled with sh:alternativePath instead of RDFS entailment, because PPEO
+# makes external identifiers (ORCID, ROR, taxon ID) sub-properties of ppeo:hasIdentifier: under
+# RDFS inference every external ID would count as an extra 'Unique Identifier'.
+
+<https://github.com/gryvity/MIAFPE/tree/master/shapes/miappexsosa-shapes.ttl> a owl:Ontology ;
+    rdfs:label "miappexsosa SHACL shapes (MIAFPE profile)"@en ;
+    owl:versionInfo "0.1.0" .
+
+# ---------- reusable property shapes ----------
+mxsh:identifierExactlyOne a sh:PropertyShape ;
+    sh:path ppeo:hasIdentifier ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ;
+    sh:name "Unique Identifier" ; sh:message "Exactly one non-empty ppeo:hasIdentifier is required." .
+
+mxsh:nameExactlyOne a sh:PropertyShape ;
+    sh:path ppeo:hasName ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ;
+    sh:message "Exactly one ppeo:hasName (string) is required." .
+
+mxsh:descriptionMaxOne a sh:PropertyShape ;
+    sh:path ppeo:hasDescription ; sh:maxCount 1 ; sh:datatype xsd:string .
+
+mxsh:descriptionExactlyOne a sh:PropertyShape ;
+    sh:path ppeo:hasDescription ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string .
+
+mxsh:dataFiles a sh:PropertyShape ;
+    sh:path [ sh:alternativePath ( mxs:hasDataFile ppeo:hasDataFile mxs:hasResultDataFile ) ] ; sh:class ppeo:data_file ;
+    sh:message "Values of mxs:hasDataFile / ppeo:hasDataFile must be ppeo:data_file instances." .
+
+# ---------- Investigation ----------
+mxsh:InvestigationShape a sh:NodeShape ;
+    sh:targetClass ppeo:investigation ;
+    sh:property mxsh:identifierExactlyOne , mxsh:nameExactlyOne , mxsh:descriptionMaxOne , mxsh:dataFiles ;
+    sh:property [ sh:path ppeo:hasSubmissionDate ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+    sh:property [ sh:path ppeo:hasPublicReleaseDate ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+    sh:property [ sh:path ppeo:hasLicense ; sh:maxCount 1 ] ;
+    sh:property [ sh:path [ sh:alternativePath ( mxs:hasVersion ppeo:hasVersion ) ] ; sh:minCount 1 ; sh:maxCount 1 ; sh:name "Dataset Version" ] ;
+    sh:property [ sh:path mxs:hasMIAFPEVersion ; sh:minCount 1 ; sh:maxCount 1 ; sh:name "MIAFPE Version" ] ;
+    sh:property [ sh:path ppeo:hasMIAPPEVersion ; sh:minCount 1 ; sh:maxCount 1 ; sh:severity sh:Warning ;
+                  sh:message "PPEO requires exactly one MIAPPE version on an investigation." ] ;
+    sh:property [ sh:path ppeo:hasPart ; sh:qualifiedValueShape [ sh:class ppeo:study ] ; sh:qualifiedMinCount 1 ;
+                  sh:message "An investigation needs at least one study (template: Study Min(1))." ] .
+
+# ---------- Study ----------
+mxsh:StudyShape a sh:NodeShape ;
+    sh:targetClass ppeo:study ;
+    sh:property mxsh:identifierExactlyOne , mxsh:descriptionMaxOne , mxsh:dataFiles ;
+    sh:property [ sh:path ppeo:hasName ; sh:minCount 1 ; sh:maxCount 1 ; sh:name "Study Title" ;
+                  sh:message "A study needs exactly one title (ppeo:hasName)." ] ;
+    sh:property [ sh:path ppeo:hasStartDateTime ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ;
+                  sh:lessThanOrEquals ppeo:hasEndDateTime ;
+                  sh:message "Exactly one start date (xsd:dateTime) is required and it must not be after the end date." ] ;
+    sh:property [ sh:path ppeo:hasEndDateTime ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+    sh:property [ sh:path ppeo:hasContactInstitution ; sh:minCount 1 ; sh:class ppeo:institution ] ;
+    sh:property [ sh:path ppeo:hasLocation ; sh:minCount 1 ; sh:class ppeo:location ] ;
+    sh:property [ sh:path ppeo:hasExperimentalDesign ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ppeo:experimental_design ] ;
+    sh:property [ sh:path ppeo:partOf ; sh:qualifiedValueShape [ sh:class ppeo:investigation ] ;
+                  sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ;
+                  sh:message "A study is part of exactly one investigation." ] ;
+    sh:property [ sh:path ppeo:hasGrowthFacility ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ppeo:growth_facility ; sh:severity sh:Warning ;
+                  sh:message "PPEO requires exactly one growth facility per study." ] ;
+    sh:property [ sh:path ppeo:hasObservationUnitDescription ; sh:minCount 1 ; sh:maxCount 1 ; sh:severity sh:Warning ;
+                  sh:message "PPEO requires exactly one observation unit description per study." ] .
+
+# ---------- Location ----------
+mxsh:LocationShape a sh:NodeShape ;
+    sh:targetClass ppeo:location ;
+    sh:property [ sh:path ppeo:hasName ; sh:minCount 1 ; sh:maxCount 1 ; sh:name "Experimental Site Name" ] ;
+    sh:property [ sh:path ppeo:hasCountry ; sh:minCount 1 ; sh:class ppeo:country ] ;
+    sh:property [ sh:path ppeo:hasLatitude ; sh:maxCount 1 ; sh:minInclusive -90 ; sh:maxInclusive 90 ] ;
+    sh:property [ sh:path ppeo:hasLongitude ; sh:maxCount 1 ; sh:minInclusive -180 ; sh:maxInclusive 180 ] ;
+    sh:or (
+        [ sh:property [ sh:path ppeo:hasLatitude ; sh:minCount 1 ] , [ sh:path ppeo:hasLongitude ; sh:minCount 1 ] ]
+        [ sh:property [ sh:path ppeo:hasLatitude ; sh:maxCount 0 ] , [ sh:path ppeo:hasLongitude ; sh:maxCount 0 ] ]
+    ) ;
+    sh:message "Latitude and longitude must be given together (template: 'Exactly(1) if hasLongitude')." .
+
+mxsh:CountryShape a sh:NodeShape ;
+    sh:targetClass ppeo:country ;
+    sh:property [ sh:path ppeo:hasName ; sh:minCount 1 ] ;
+    sh:property [ sh:path ppeo:hasCountryCode ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^[A-Z]{2,3}$" ;
+                  sh:message "ISO 3166-1 alpha-2 or alpha-3 country code expected." ] .
+
+# ---------- Institution and Person ----------
+mxsh:InstitutionShape a sh:NodeShape ;
+    sh:targetClass ppeo:institution ;
+    sh:property mxsh:identifierExactlyOne , mxsh:nameExactlyOne ;
+    sh:property [ sh:path ppeo:hasLocation ; sh:minCount 1 ; sh:class ppeo:location ;
+                  sh:message "Address and country of an institution are given on its location." ] ;
+    sh:property [ sh:path ppeo:hasInstituteCode ; sh:maxCount 1 ] ;
+    sh:property [ sh:path mxs:hasRORID ; sh:maxCount 1 ; sh:datatype xsd:anyURI ;
+                  sh:pattern "^https://ror\\.org/0[a-z0-9]{6}[0-9]{2}$" ; sh:message "ROR ID must look like https://ror.org/0xxxxxx00." ] ;
+    sh:property [ sh:path mxs:hasGRIDID ; sh:maxCount 1 ; sh:severity sh:Info ;
+                  sh:message "GRID is a legacy identifier; prefer ROR." ] ;
+    sh:property [ sh:path mxs:hasISNI ; sh:maxCount 1 ; sh:pattern "^[0-9]{15}[0-9X]$" ] ;
+    sh:property [ sh:path mxs:hasCrossrefFunderID ; sh:maxCount 1 ; sh:pattern "^https://doi\\.org/10\\.13039/" ] ;
+    sh:property [ sh:path mxs:hasWikidataID ; sh:maxCount 1 ; sh:pattern "^https?://www\\.wikidata\\.org/(entity|wiki)/Q[0-9]+$" ] .
+
+mxsh:PersonShape a sh:NodeShape ;
+    sh:targetClass ppeo:person ;
+    sh:property mxsh:identifierExactlyOne , mxsh:nameExactlyOne ;
+    sh:property [ sh:path mxs:hasORCID ; sh:datatype xsd:anyURI ;
+                  sh:pattern "^https://orcid\\.org/[0-9]{4}-[0-9]{4}-[0-9]{4}-[0-9]{3}[0-9X]$" ;
+                  sh:message "ORCID must be written as https://orcid.org/0000-0000-0000-0000." ] ;
+    sh:property [ sh:path ppeo:hasEmailContact ; sh:pattern "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$" ] ;
+    sh:property [ sh:path ppeo:hasAffiliation ; sh:minCount 1 ; sh:class ppeo:institution ] .
+
+# ---------- Experimental design, data file ----------
+mxsh:ExperimentalDesignShape a sh:NodeShape ;
+    sh:targetClass ppeo:experimental_design ;
+    sh:property mxsh:identifierExactlyOne , mxsh:descriptionExactlyOne , mxsh:dataFiles .
+
+mxsh:DataFileShape a sh:NodeShape ;
+    sh:targetClass ppeo:data_file ;
+    sh:property mxsh:identifierExactlyOne , mxsh:descriptionExactlyOne ;
+    sh:property [ sh:path ppeo:hasDigitalLocation ; sh:minCount 1 ; sh:maxCount 1 ; sh:name "Link to File" ] ;
+    sh:property [ sh:path ppeo:hasVersion ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ppeo:hasVersion ; sh:minCount 1 ; sh:severity sh:Warning ;
+                  sh:message "PPEO requires exactly one version per data file; the MIAFPE template only says Max(1)." ] ;
+    sh:property [ sh:path ppeo:hasType ; sh:maxCount 1 ] .
+
+# ---------- Sensor side ----------
+mxsh:SystemShape a sh:NodeShape ;
+    sh:targetClass ssn:System ;
+    sh:property mxsh:identifierExactlyOne , mxsh:nameExactlyOne , mxsh:descriptionExactlyOne , mxsh:dataFiles ;
+    sh:property [ sh:path [ sh:alternativePath ( sosa:isHostedBy [ sh:inversePath sosa:hosts ] ) ] ; sh:name "Platform" ;
+                  sh:or ( [ sh:class sosa:Platform ] [ sh:class ppeo:growth_facility ] ) ;
+                  sh:message "A system is hosted by a sosa:Platform or by a growth facility (which then acts as mxs:SensorEquippedGrowthFacility)." ] ;
+    sh:property [ sh:path ssn:hasSubSystem ; sh:class ssn:System ] .
+
+mxsh:PlatformShape a sh:NodeShape ;
+    sh:targetClass sosa:Platform ;
+    sh:property mxsh:identifierExactlyOne , mxsh:dataFiles ;
+    sh:property [ sh:path sosa:hosts ; sh:class ssn:System ] .
+
+mxsh:ObservationShape a sh:NodeShape ;
+    sh:targetClass sosa:Observation ;
+    sh:property mxsh:identifierExactlyOne ;
+    sh:property [ sh:path [ sh:alternativePath ( sosa:hasFeatureOfInterest ppeo:hasObservedSubject ) ] ;
+                  sh:minCount 1 ; sh:maxCount 1 ; sh:name "FeatureOfInterest" ] ;
+    sh:property [ sh:path [ sh:alternativePath ( sosa:observedProperty ppeo:hasVariable ) ] ;
+                  sh:minCount 1 ; sh:maxCount 1 ; sh:name "Observed Property" ] ;
+    sh:property [ sh:path [ sh:alternativePath ( mxs:madeBySystem sosa:madeBySensor ) ] ;
+                  sh:minCount 1 ; sh:maxCount 1 ; sh:name "System ID" ] ;
+    sh:property [ sh:path sosa:resultTime ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+    sh:property [ sh:path ppeo:partOf ; sh:qualifiedValueShape [ sh:class ppeo:study ] ; sh:qualifiedMinCount 1 ;
+                  sh:name "Study ID" ; sh:message "Every observation must be part of a study." ] ;
+    sh:or ( [ sh:path sosa:hasSimpleResult ; sh:minCount 1 ]
+            [ sh:path [ sh:alternativePath ( sosa:hasResult mxs:hasResultDataFile ) ] ; sh:minCount 1 ]
+            [ sh:path ppeo:hasValue ; sh:minCount 1 ] ) ;
+    sh:message "An observation needs a result: sosa:hasSimpleResult, sosa:hasResult/mxs:hasResultDataFile or ppeo:hasValue." .
+
+# ---------- Phenotyping side ----------
+mxsh:ObservationUnitShape a sh:NodeShape ;
+    sh:targetClass ppeo:observation_unit ;
+    sh:property mxsh:identifierExactlyOne ;
+    sh:property [ sh:path ppeo:partOf ; sh:qualifiedValueShape [ sh:class ppeo:study ] ; sh:qualifiedMinCount 1 ] ;
+    sh:property [ sh:path ppeo:hasBiologicalMaterial ; sh:minCount 1 ; sh:class ppeo:biological_material ] ;
+    sh:property [ sh:path ppeo:hasObservationLevel ; sh:minCount 1 ; sh:maxCount 1 ; sh:severity sh:Warning ;
+                  sh:message "PPEO requires exactly one observation level (e.g. plot, plant) per observation unit." ] .
+
+mxsh:SampleShape a sh:NodeShape ;
+    sh:targetClass ppeo:sample ;
+    sh:property mxsh:identifierExactlyOne , mxsh:descriptionMaxOne ;
+    sh:property [ sh:path ppeo:derivesFrom ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ppeo:observation_unit ] ;
+    sh:property [ sh:path ppeo:hasCollectionDate ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+    sh:property [ sh:path ppeo:hasPlantAnatomicalEntity ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+mxsh:BiologicalMaterialShape a sh:NodeShape ;
+    sh:targetClass ppeo:biological_material ;
+    sh:property mxsh:identifierExactlyOne ;
+    sh:property [ sh:path ppeo:hasTaxonIdentifier ; sh:minCount 1 ; sh:maxCount 1 ; sh:name "Organism" ] ;
+    sh:property [ sh:path ppeo:hasGenus ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ppeo:hasSpecies ; sh:maxCount 1 ] .
+
+mxsh:ObservedVariableShape a sh:NodeShape ;
+    sh:targetClass ppeo:observed_variable ;
+    sh:property mxsh:identifierExactlyOne ;
+    sh:property [ sh:path ppeo:hasTrait ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ppeo:trait ] ;
+    sh:property [ sh:path ppeo:hasMethod ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ppeo:method ] ;
+    sh:property [ sh:path ppeo:hasScale ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ppeo:scale ] .
+
+mxsh:EnvironmentParameterShape a sh:NodeShape ;
+    sh:targetClass ppeo:environment_parameter ;
+    sh:property mxsh:nameExactlyOne ;
+    sh:property [ sh:path ppeo:hasValue ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path mxs:isMonitoredBy ; sh:class sosa:Observation ] .

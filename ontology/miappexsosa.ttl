@@ -1,0 +1,463 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix mxs: <https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix ppeo: <http://purl.org/ppeo/PPEO.owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix ssn: <http://www.w3.org/ns/ssn/> .
+@prefix ssn-system: <http://www.w3.org/ns/ssn/systems/> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dcterms:created a owl:AnnotationProperty .
+
+dcterms:creator a owl:AnnotationProperty .
+
+dcterms:description a owl:AnnotationProperty .
+
+dcterms:license a owl:AnnotationProperty .
+
+dcterms:references a owl:AnnotationProperty .
+
+dcterms:source a owl:AnnotationProperty .
+
+dcterms:title a owl:AnnotationProperty .
+
+ppeo:hasDataFile rdfs:subPropertyOf mxs:hasDataFile .
+
+ppeo:hasVersion rdfs:subPropertyOf mxs:hasVersion .
+
+vann:preferredNamespacePrefix a owl:AnnotationProperty .
+
+vann:preferredNamespaceUri a owl:AnnotationProperty .
+
+skos:definition a owl:AnnotationProperty .
+
+skos:editorialNote a owl:AnnotationProperty .
+
+skos:example a owl:AnnotationProperty .
+
+skos:note a owl:AnnotationProperty .
+
+sosa:madeByActuator rdfs:subPropertyOf mxs:madeBySystem .
+
+sosa:madeBySampler rdfs:subPropertyOf mxs:madeBySystem .
+
+mxs:ActuationEvent a owl:Class ;
+    rdfs:label "actuation event"@en ;
+    rdfs:isDefinedBy <https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl> ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( ppeo:event sosa:Actuation ) ] ;
+    skos:definition "A MIAPPE event that was carried out by an actuator following a procedure, such as automated irrigation or fertigation."@en .
+
+mxs:DataProcessingProcedure a owl:Class ;
+    rdfs:label "data processing procedure"@en ;
+    dcterms:source "MIAFPE template: 'Procedure' (future implementation, port for models and data-driven pipelines)" ;
+    rdfs:isDefinedBy <https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl> ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( sosa:Procedure [ a owl:Restriction ;
+                        owl:onProperty ssn:hasInput ;
+                        owl:someValuesFrom ppeo:data_file ] [ a owl:Restriction ;
+                        owl:onProperty ssn:hasOutput ;
+                        owl:someValuesFrom ppeo:data_file ] ) ] ;
+    skos:definition "A procedure that takes at least one data file as input and produces at least one data file as output, such as an image-analysis pipeline or a model run."@en .
+
+mxs:EnvironmentalObservation a owl:Class ;
+    rdfs:label "environmental observation"@en ;
+    rdfs:comment "Disjointness of mxs:PhenotypicObservation and mxs:EnvironmentalObservation is entailed (one feature of interest per observation; the PPEO classes involved are pairwise disjoint), not asserted."@en ;
+    rdfs:isDefinedBy <https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl> ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( sosa:Observation [ a owl:Restriction ;
+                        owl:onProperty sosa:hasFeatureOfInterest ;
+                        owl:someValuesFrom [ a owl:Class ;
+                                owl:unionOf ( ppeo:growth_facility ppeo:location ) ] ] ) ] ;
+    skos:definition "An observation whose feature of interest is a growth facility or a location, i.e. an observation of the growing environment rather than of the plants."@en ;
+    skos:example "Air temperature in greenhouse compartment 4 recorded every 10 minutes by a climate sensor."@en .
+
+mxs:IntermediateDataFile a owl:Class ;
+    rdfs:label "intermediate data file"@en ;
+    rdfs:isDefinedBy <https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl> ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( mxs:InputDataFile mxs:OutputDataFile ) ] ;
+    skos:definition "A data file that is the output of one procedure and the input of another, i.e. a link in a processing chain."@en .
+
+mxs:ManualObservation a owl:Class ;
+    rdfs:label "manual observation"@en ;
+    rdfs:isDefinedBy <https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl> ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( sosa:Observation [ a owl:Restriction ;
+                        owl:onProperty sosa:madeBySensor ;
+                        owl:someValuesFrom ppeo:person ] ) ] ;
+    skos:definition "An observation in which a person acted as the sensor (visual scoring, ruler measurement)."@en .
+
+mxs:ObservationResultDataFile a owl:Class ;
+    rdfs:label "observation result data file"@en ;
+    rdfs:isDefinedBy <https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl> ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( ppeo:data_file [ a owl:Restriction ;
+                        owl:onProperty sosa:isResultOf ;
+                        owl:someValuesFrom sosa:Observation ] ) ] ;
+    skos:definition "A data file that holds the result of at least one observation."@en .
+
+mxs:PhenotypicObservation a owl:Class ;
+    rdfs:label "phenotypic observation"@en ;
+    rdfs:isDefinedBy <https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl> ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( sosa:Observation [ a owl:Restriction ;
+                        owl:onProperty sosa:hasFeatureOfInterest ;
+                        owl:someValuesFrom [ a owl:Class ;
+                                owl:unionOf ( ppeo:observation_unit ppeo:sample ppeo:biological_material ) ] ] ) ] ;
+    skos:definition "An observation whose feature of interest is an observation unit, a sample or a biological material."@en ;
+    skos:example "Canopy temperature of plot 12 measured by a thermal camera; plant height of plant 3 measured with a ruler."@en .
+
+mxs:SensorEnrichedStudy a owl:Class ;
+    rdfs:label "sensor-enriched study"@en ;
+    rdfs:comment "Membership is inferred through the property chain on mxs:usesSystem; curators never assert it."@en ;
+    rdfs:isDefinedBy <https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl> ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( ppeo:study [ a owl:Restriction ;
+                        owl:onProperty mxs:usesSystem ;
+                        owl:someValuesFrom ssn:System ] ) ] ;
+    skos:definition "A MIAPPE study that contains at least one observation, actuation or sampling made by a system (an instrument, software, or - following SOSA - a person acting as a sensor)."@en .
+
+mxs:SensorEquippedGrowthFacility a owl:Class ;
+    rdfs:label "sensor-equipped growth facility"@en ;
+    rdfs:isDefinedBy <https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl> ;
+    rdfs:subClassOf sosa:Platform ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( ppeo:growth_facility [ a owl:Restriction ;
+                        owl:onProperty sosa:hosts ;
+                        owl:someValuesFrom sosa:Sensor ] ) ] ;
+    skos:definition "A growth facility (field, greenhouse, growth chamber) that hosts at least one sensor and therefore acts as a SOSA platform."@en .
+
+mxs:hasCrossrefFunderID a owl:DatatypeProperty ;
+    rdfs:label "has Crossref Funder ID"@en ;
+    dcterms:source "MIAFPE template: Institution / 'Crossref ID'" ;
+    rdfs:domain ppeo:institution ;
+    rdfs:isDefinedBy <https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl> ;
+    rdfs:range xsd:anyURI ;
+    rdfs:subPropertyOf ppeo:hasExternalIdentifier ;
+    skos:definition "Crossref Funder Registry identifier of an institution, written as a DOI IRI (https://doi.org/10.13039/...)."@en .
+
+mxs:hasGRIDID a owl:DatatypeProperty ;
+    rdfs:label "has GRID ID"@en ;
+    dcterms:source "MIAFPE template: Institution / 'GRID Identifier'" ;
+    rdfs:domain ppeo:institution ;
+    rdfs:isDefinedBy <https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl> ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf ppeo:hasExternalIdentifier ;
+    skos:definition "Global Research Identifier Database identifier of an institution (legacy, e.g. grid.8385.6)."@en ;
+    skos:editorialNote "GRID stopped public releases in 2021 and handed over to ROR; keep for legacy records only and prefer mxs:hasRORID."@en .
+
+mxs:hasISNI a owl:DatatypeProperty ;
+    rdfs:label "has ISNI"@en ;
+    dcterms:source "MIAFPE template: Institution / 'ISNI Identifier'" ;
+    rdfs:isDefinedBy <https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl> ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf ppeo:hasExternalIdentifier ;
+    skos:definition "International Standard Name Identifier of an institution or person."@en ;
+    skos:editorialNote "The template spells this field 'hasINSIID'; renamed to the correct acronym ISNI."@en .
+
+mxs:hasImplementedInput a owl:ObjectProperty ;
+    rdfs:label "has implemented input"@en ;
+    dcterms:source "MIAFPE template: System / 'Input'" ;
+    rdfs:isDefinedBy <https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl> ;
+    owl:propertyChainAxiom ( ssn:implements ssn:hasInput ) ;
+    skos:definition "Relates a system to an input of a procedure that the system implements."@en .
+
+mxs:hasImplementedOutput a owl:ObjectProperty ;
+    rdfs:label "has implemented output"@en ;
+    dcterms:source "MIAFPE template: System / 'Output'" ;
+    rdfs:isDefinedBy <https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl> ;
+    owl:propertyChainAxiom ( ssn:implements ssn:hasOutput ) ;
+    skos:definition "Relates a system to an output of a procedure that the system implements."@en .
+
+mxs:hasMIAFPEVersion a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "has MIAFPE version"@en ;
+    dcterms:source "MIAFPE template: Investigation / 'MIAFPE Version'" ;
+    rdfs:domain ppeo:investigation ;
+    rdfs:isDefinedBy <https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl> ;
+    rdfs:range xsd:string ;
+    skos:definition "Version of the MIAFPE metadata template the investigation complies with."@en .
+
+mxs:hasModel a owl:DatatypeProperty ;
+    rdfs:label "has model"@en ;
+    dcterms:source "MIAFPE template: Platform / Sensor 'Model'" ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( ssn:System sosa:Platform ) ] ;
+    rdfs:isDefinedBy <https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl> ;
+    rdfs:range xsd:string ;
+    skos:definition "Manufacturer model designation of a system or platform."@en .
+
+mxs:hasORCID a owl:DatatypeProperty ;
+    rdfs:label "has ORCID"@en ;
+    dcterms:source "MIAFPE template: Person / 'ORCID'" ;
+    rdfs:domain ppeo:person ;
+    rdfs:isDefinedBy <https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl> ;
+    rdfs:range xsd:anyURI ;
+    rdfs:subPropertyOf ppeo:hasExternalIdentifier ;
+    skos:definition "ORCID iD of a person, written as an https://orcid.org/ IRI."@en .
+
+mxs:hasRORID a owl:DatatypeProperty ;
+    rdfs:label "has ROR ID"@en ;
+    dcterms:source "MIAFPE template: Institution / 'ROR Identifier'" ;
+    rdfs:domain ppeo:institution ;
+    rdfs:isDefinedBy <https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl> ;
+    rdfs:range xsd:anyURI ;
+    rdfs:subPropertyOf ppeo:hasExternalIdentifier ;
+    skos:definition "Research Organization Registry identifier of an institution, written as an https://ror.org/ IRI."@en .
+
+mxs:hasResultDataFile a owl:ObjectProperty ;
+    rdfs:label "has result data file"@en ;
+    dcterms:source "MIAFPE template: Observation / 'Results'" ;
+    rdfs:domain sosa:Observation ;
+    rdfs:isDefinedBy <https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl> ;
+    rdfs:range ppeo:data_file ;
+    rdfs:subPropertyOf sosa:hasResult,
+        mxs:hasDataFile ;
+    skos:definition "Relates an observation to a data file that holds its result (for example an image, a time series or a table of values)."@en .
+
+mxs:hasWikidataID a owl:DatatypeProperty ;
+    rdfs:label "has Wikidata ID"@en ;
+    dcterms:source "MIAFPE template: Institution / 'WikiData Identifier'" ;
+    rdfs:isDefinedBy <https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl> ;
+    rdfs:range xsd:anyURI ;
+    rdfs:subPropertyOf ppeo:hasExternalIdentifier ;
+    skos:definition "Wikidata entity IRI of an institution (https://www.wikidata.org/entity/Q...)."@en .
+
+mxs:involvesDeployment a owl:ObjectProperty ;
+    rdfs:label "involves deployment"@en ;
+    rdfs:domain ppeo:study ;
+    rdfs:isDefinedBy <https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl> ;
+    rdfs:range ssn:Deployment ;
+    skos:definition "Relates a study to a deployment of sensing, sampling or actuating systems carried out for it."@en .
+
+mxs:isMonitoredBy a owl:ObjectProperty ;
+    rdfs:label "is monitored by"@en ;
+    rdfs:comment "Connects the summary value reported in MIAPPE (e.g. 'air temperature 22 degC') with the underlying time series."@en ;
+    rdfs:domain ppeo:environment_parameter ;
+    rdfs:isDefinedBy <https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl> ;
+    rdfs:range sosa:Observation ;
+    skos:definition "Relates a MIAPPE environment parameter to a sensor observation that measured it during the study."@en .
+
+mxs:mappingConfidence a owl:AnnotationProperty ;
+    rdfs:label "mapping confidence"@en ;
+    rdfs:isDefinedBy <https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl> ;
+    skos:definition "Curator confidence (0-1) copied from the SSSOM row that justifies a bridge axiom."@en .
+
+mxs:mappingRecord a owl:AnnotationProperty ;
+    rdfs:label "mapping record"@en ;
+    rdfs:isDefinedBy <https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl> ;
+    skos:definition "Identifier of the SSSOM mapping record from which a bridge axiom was generated."@en .
+
+mxs:observedTrait a owl:ObjectProperty ;
+    rdfs:label "observed trait"@en ;
+    rdfs:comment "Deliberately NOT a sub-property of sosa:observedProperty: sosa:observedProperty carries an exact cardinality restriction in SSN, and OWL 2 DL forbids cardinality restrictions on properties that are the result of a property chain (non-simple properties)."@en ;
+    rdfs:isDefinedBy <https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl> ;
+    rdfs:range ppeo:trait ;
+    owl:propertyChainAxiom ( sosa:observedProperty ppeo:hasTrait ) ;
+    skos:definition "Relates an observation to the trait of its observed variable, independent of method and scale."@en .
+
+mxs:usedMethod a owl:ObjectProperty ;
+    rdfs:label "used method"@en ;
+    rdfs:comment "Inferred: observation sosa:observedProperty v (or ppeo:hasVariable v, its sub-property), v ppeo:hasMethod m  =>  observation mxs:usedMethod m, and hence sosa:usedProcedure m. Allowed in OWL 2 DL because sosa:usedProcedure is not used in any cardinality restriction of SSN 2017; sosa:observedProperty may appear in the chain because the chain only makes the super-property non-simple."@en ;
+    rdfs:isDefinedBy <https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl> ;
+    rdfs:range ppeo:method ;
+    rdfs:subPropertyOf sosa:usedProcedure ;
+    owl:propertyChainAxiom ( sosa:observedProperty ppeo:hasMethod ) ;
+    skos:definition "Relates an observation to the measurement method of its observed variable."@en .
+
+ppeo:derivesFrom rdfs:subPropertyOf sosa:isSampleOf .
+
+ppeo:hasObservedSubject rdfs:subPropertyOf sosa:hasFeatureOfInterest .
+
+ppeo:hasVariable rdfs:subPropertyOf sosa:observedProperty .
+
+ppeo:isSubjectOfObservation rdfs:subPropertyOf sosa:isFeatureOfInterestOf .
+
+sosa:madeBySensor rdfs:subPropertyOf mxs:madeBySystem .
+
+mxs:InputDataFile a owl:Class ;
+    rdfs:label "input data file"@en ;
+    rdfs:isDefinedBy <https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl> ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( ppeo:data_file ssn:Input ) ] ;
+    skos:definition "A data file that is an input of at least one procedure."@en .
+
+mxs:OutputDataFile a owl:Class ;
+    rdfs:label "output data file"@en ;
+    rdfs:isDefinedBy <https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl> ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( ppeo:data_file ssn:Output ) ] ;
+    skos:definition "A data file that is an output of at least one procedure."@en .
+
+mxs:hasVersion a owl:DatatypeProperty ;
+    rdfs:label "has version"@en ;
+    dcterms:source "MIAFPE template: 'Dataset Version', Platform/Sensor 'Version'" ;
+    rdfs:comment "Domain-free super-property of ppeo:hasVersion (whose domain is ppeo:data_file)."@en ;
+    rdfs:isDefinedBy <https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl> ;
+    rdfs:range xsd:string ;
+    skos:definition "Version label of a dataset, data file, platform, sensor or software."@en .
+
+mxs:usesSystem a owl:ObjectProperty ;
+    rdfs:label "uses system"@en ;
+    rdfs:comment "Inferred, never asserted: study ppeo:hasPart observation, observation mxs:madeBySystem system  =>  study mxs:usesSystem system."@en ;
+    rdfs:isDefinedBy <https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl> ;
+    rdfs:range ssn:System ;
+    owl:propertyChainAxiom ( ppeo:hasPart mxs:madeBySystem ) ;
+    skos:definition "Relates a whole (typically a study) to a system that made an observation, actuation or sampling which is part of that whole."@en .
+
+ppeo:observation rdfs:subClassOf sosa:Observation .
+
+ppeo:observed_variable rdfs:subClassOf sosa:ObservableProperty .
+
+mxs:hasDataFile a owl:ObjectProperty ;
+    rdfs:label "has data file"@en ;
+    dcterms:source "MIAFPE template: 'Investigation Level Files', 'Spatial Reference Files', 'Experimental Design Map', 'Related Files', 'Data Files'" ;
+    rdfs:comment "Domain-free super-property of ppeo:hasDataFile. ppeo:hasDataFile has rdfs:domain ppeo:study, so using it on an investigation or a sensor would make a reasoner classify that entity as a study. Use mxs:hasDataFile for every subject that is not a study."@en ;
+    rdfs:isDefinedBy <https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl> ;
+    rdfs:range ppeo:data_file ;
+    skos:definition "Relates any described entity (investigation, study, location, environment, system, platform, sensor, experimental design ...) to a data file that documents it."@en .
+
+ppeo:biological_material rdfs:subClassOf sosa:FeatureOfInterest .
+
+ppeo:method rdfs:subClassOf sosa:Procedure .
+
+ppeo:observation_unit rdfs:subClassOf sosa:FeatureOfInterest .
+
+ppeo:sample rdfs:subClassOf sosa:Sample .
+
+ppeo:trait rdfs:subClassOf sosa:ObservableProperty .
+
+mxs:madeBySystem a owl:ObjectProperty ;
+    rdfs:label "made by system"@en ;
+    dcterms:source "MIAFPE template: Observation / 'System ID'" ;
+    rdfs:comment "Super-property of sosa:madeBySensor, sosa:madeByActuator and sosa:madeBySampler, so that template rows that only know a generic 'System ID' can still be stated."@en ;
+    rdfs:isDefinedBy <https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl> ;
+    rdfs:range ssn:System ;
+    skos:definition "Relates an observation, actuation or sampling to the system (sensor, actuator, sampler or composite system) that carried it out."@en .
+
+<https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl> a owl:Ontology ;
+    dcterms:created "2026-10-26"^^xsd:date ;
+    dcterms:creator "L. Grygosch" ;
+    dcterms:description "miappexsosa composes the Plant Phenotype Experiment Ontology (PPEO, the OWL form of MIAPPE 1.1) with the W3C/OGC Semantic Sensor Network ontology (SSN, including SOSA and the SSN System Capabilities module). It reuses the source terms under their original IRIs, adds bridge axioms derived from the SSSOM mapping set ppeo-sosa.sssom.tsv, and introduces a small number of new terms needed for sensor-enriched, MIAPPE-compliant metadata (the MIAFPE template). Closed-world completeness checks (required fields) are deliberately not encoded here but in the companion SHACL shapes (miappexsosa-shapes.ttl)."@en ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:references <http://purl.org/ppeo/PPEO.owl>,
+        sosa:,
+        ssn: ;
+    dcterms:title "miappexsosa: MIAPPE (PPEO) x SOSA/SSN composition ontology"@en ;
+    vann:preferredNamespacePrefix "mxs" ;
+    vann:preferredNamespaceUri "https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#" ;
+    rdfs:comment "Design rule: OWL carries meaning (subsumption, definitions, property chains, disjointness); SHACL carries the MIAFPE template's completeness and format rules."@en ;
+    rdfs:seeAlso <https://github.com/gryvity/MIAFPE/tree/master/mappings/ppeo-sosa.sssom.tsv> ;
+    owl:imports <http://purl.org/ppeo/PPEO.owl>,
+        ssn:,
+        ssn-system: ;
+    owl:versionInfo "0.1.0" .
+
+[] a owl:Axiom ;
+    dcterms:source "ppeo-sosa.sssom.tsv mxsmap:R019" ;
+    rdfs:comment "Relates an observation to the entity whose property was estimated."@en ;
+    owl:annotatedProperty rdfs:subPropertyOf ;
+    owl:annotatedSource ppeo:hasObservedSubject ;
+    owl:annotatedTarget sosa:hasFeatureOfInterest ;
+    mxs:mappingConfidence 0.95 ;
+    mxs:mappingRecord "mxsmap:R019" .
+
+[] a owl:Axiom ;
+    dcterms:source "ppeo-sosa.sssom.tsv mxsmap:R003" ;
+    rdfs:comment "The organism/accession whose properties are estimated is a feature of interest in the SOSA sense."@en ;
+    owl:annotatedProperty rdfs:subClassOf ;
+    owl:annotatedSource ppeo:biological_material ;
+    owl:annotatedTarget sosa:FeatureOfInterest ;
+    mxs:mappingConfidence 0.9 ;
+    mxs:mappingRecord "mxsmap:R003" .
+
+[] a owl:Axiom ;
+    dcterms:source "ppeo-sosa.sssom.tsv mxsmap:R007" ;
+    rdfs:comment "A measurement method is a reusable procedure specifying how an observation is made."@en ;
+    owl:annotatedProperty rdfs:subClassOf ;
+    owl:annotatedSource ppeo:method ;
+    owl:annotatedTarget sosa:Procedure ;
+    mxs:mappingConfidence 0.9 ;
+    mxs:mappingRecord "mxsmap:R007" .
+
+[] a owl:Axiom ;
+    dcterms:source "ppeo-sosa.sssom.tsv mxsmap:R022" ;
+    rdfs:comment "Relates a sample to the observation unit it represents. Both properties are single-valued (PPEO: exactly 1; SSN: functional), so the bridge is consistent."@en ;
+    owl:annotatedProperty rdfs:subPropertyOf ;
+    owl:annotatedSource ppeo:derivesFrom ;
+    owl:annotatedTarget sosa:isSampleOf ;
+    mxs:mappingConfidence 0.9 ;
+    mxs:mappingRecord "mxsmap:R022" .
+
+[] a owl:Axiom ;
+    dcterms:source "ppeo-sosa.sssom.tsv mxsmap:R005" ;
+    rdfs:comment "A MIAPPE/Crop Ontology variable is trait + method + scale, i.e. a fully specified observable property; narrower than sosa:ObservableProperty. The template note 'equivalent to ObservedProperty' was weakened to broadMatch because SOSA separates the procedure from the property."@en ;
+    owl:annotatedProperty rdfs:subClassOf ;
+    owl:annotatedSource ppeo:observed_variable ;
+    owl:annotatedTarget sosa:ObservableProperty ;
+    mxs:mappingConfidence 0.8 ;
+    mxs:mappingRecord "mxsmap:R005" .
+
+[] a owl:Axiom ;
+    dcterms:source "ppeo-sosa.sssom.tsv mxsmap:R002" ;
+    rdfs:comment "A MIAPPE sample is a physical specimen (e.g. leaf disc) collected from an observation unit; SOSA Sample covers physical specimens as well as spatial and statistical samples."@en ;
+    owl:annotatedProperty rdfs:subClassOf ;
+    owl:annotatedSource ppeo:sample ;
+    owl:annotatedTarget sosa:Sample ;
+    mxs:mappingConfidence 0.95 ;
+    mxs:mappingRecord "mxsmap:R002" .
+
+[] a owl:Axiom ;
+    dcterms:source "ppeo-sosa.sssom.tsv mxsmap:R001" ;
+    rdfs:comment "Both denote the act/record of estimating the value of a property of a subject. PPEO restricts the subject to an observation unit or sample and the property to an observed variable, so PPEO observation is the narrower concept."@en ;
+    owl:annotatedProperty rdfs:subClassOf ;
+    owl:annotatedSource ppeo:observation ;
+    owl:annotatedTarget sosa:Observation ;
+    mxs:mappingConfidence 0.95 ;
+    mxs:mappingRecord "mxsmap:R001" .
+
+[] a owl:Axiom ;
+    dcterms:source "ppeo-sosa.sssom.tsv mxsmap:R006" ;
+    rdfs:comment "A plant or environmental trait (e.g. plant height) is an observable quality of a feature of interest."@en ;
+    owl:annotatedProperty rdfs:subClassOf ;
+    owl:annotatedSource ppeo:trait ;
+    owl:annotatedTarget sosa:ObservableProperty ;
+    mxs:mappingConfidence 0.85 ;
+    mxs:mappingRecord "mxsmap:R006" .
+
+[] a owl:Axiom ;
+    dcterms:source "ppeo-sosa.sssom.tsv mxsmap:R020" ;
+    rdfs:comment "Inverse of the previous row (entailed, stated for completeness)."@en ;
+    owl:annotatedProperty rdfs:subPropertyOf ;
+    owl:annotatedSource ppeo:isSubjectOfObservation ;
+    owl:annotatedTarget sosa:isFeatureOfInterestOf ;
+    mxs:mappingConfidence 0.95 ;
+    mxs:mappingRecord "mxsmap:R020" .
+
+[] a owl:Axiom ;
+    dcterms:source "ppeo-sosa.sssom.tsv mxsmap:R021" ;
+    rdfs:comment "Relates an observation to what was observed."@en ;
+    owl:annotatedProperty rdfs:subPropertyOf ;
+    owl:annotatedSource ppeo:hasVariable ;
+    owl:annotatedTarget sosa:observedProperty ;
+    mxs:mappingConfidence 0.9 ;
+    mxs:mappingRecord "mxsmap:R021" .
+
+[] a owl:Axiom ;
+    dcterms:source "ppeo-sosa.sssom.tsv mxsmap:R004" ;
+    rdfs:comment "Plots, plants and pots are the subjects of MIAPPE observations (ppeo:hasObservedSubject), i.e. features of interest."@en ;
+    owl:annotatedProperty rdfs:subClassOf ;
+    owl:annotatedSource ppeo:observation_unit ;
+    owl:annotatedTarget sosa:FeatureOfInterest ;
+    mxs:mappingConfidence 0.9 ;
+    mxs:mappingRecord "mxsmap:R004" .
+
+[] a owl:AllDisjointClasses ;
+    rdfs:comment "PPEO declares no disjointness. Without it, misuse of a property with an rdfs:domain (e.g. ppeo:hasCulturalPractices on an experimental design) silently re-types the subject; with it, the reasoner reports an inconsistency."@en ;
+    owl:members ( ppeo:investigation ppeo:study ppeo:person ppeo:institution ppeo:role ppeo:data_file ppeo:biological_material ppeo:material_source ppeo:observation_unit ppeo:sample ppeo:observed_variable ppeo:trait ppeo:method ppeo:scale ppeo:factor ppeo:factor_value ppeo:event ppeo:environment ppeo:environment_parameter ppeo:experimental_design ppeo:growth_facility ppeo:location ppeo:country ppeo:observation ppeo:observation_level_hierarchy ppeo:spatial_distribution ) .
+

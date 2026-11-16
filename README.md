@@ -167,13 +167,13 @@ SSN/SOSA are the W3C recommendation for sensor metadata and are widely adopted i
 
 ### The Merged Ontology: `miappeXsosa`
 
-![miappeXsosa data model](ontology/miappeXsosa_dm.svg)
+![miappeXsosa data model](MIAFPE_datamodel.png)
 
 To bridge the two worlds — agronomic experiment description and sensor system description — this project merges PPEO and SSN/SOSA into a single ontology: **`miappeXsosa`**.
 
 The merge is performed using **injective mapping**: classes and properties from both source ontologies are mapped to corresponding terms in the merged ontology without loss of identity. New classes, properties, and OWL restrictions are added to capture relationships that neither source ontology expresses on its own (e.g., a `System` composed of multiple sensors and platforms, or `SystemProperties` characterising measurement quality).
 
-The data model of the merged ontology is visualised in [`ontology/miappeXsosa_dm.svg`](ontology/miappeXsosa_dm.svg) and the full OWL file is available at [`ontology/miappeXsosa.owl`](ontology/miappeXsosa.owl).
+
 
 ---
 

@@ -1,17 +1,39 @@
 <?xml version="1.0"?>
 <rdf:RDF xmlns="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#"
      xml:base="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl"
+     xmlns:mxs="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#"
      xmlns:owl="http://www.w3.org/2002/07/owl#"
-     xmlns:pxs="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#"
      xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
      xmlns:ssn="http://www.w3.org/ns/ssn/"
      xmlns:xml="http://www.w3.org/XML/1998/namespace"
      xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
-     xmlns:ppeo="http:/purl.org/ppeo/ppeo.owl#"
+     xmlns:foaf="http://xmlns.com/foaf/0.1/"
+     xmlns:ppeo="http://purl.org/ppeo/PPEO.owl#"
      xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:skos="http://www.w3.org/2004/02/skos/core#"
      xmlns:sosa="http://www.w3.org/ns/sosa/"
+     xmlns:vann="http://purl.org/vocab/vann/"
+     xmlns:schema="http://schema.org/"
+     xmlns:dcterms="http://purl.org/dc/terms/"
      xmlns:ssn-system="http://www.w3.org/ns/ssn/systems/">
-    <owl:Ontology rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl"/>
+    <owl:Ontology rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl">
+        <owl:imports rdf:resource="http://purl.org/ppeo/PPEO.owl"/>
+        <owl:imports rdf:resource="http://www.w3.org/ns/ssn/"/>
+        <owl:imports rdf:resource="http://www.w3.org/ns/ssn/systems/"/>
+        <dcterms:created rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-10-26</dcterms:created>
+        <dcterms:creator>L. Grygosch</dcterms:creator>
+        <dcterms:description xml:lang="en">miappexsosa composes the Plant Phenotype Experiment Ontology (PPEO, the OWL form of MIAPPE 1.1) with the W3C/OGC Semantic Sensor Network ontology (SSN, including SOSA and the SSN System Capabilities module). It reuses the source terms under their original IRIs, adds bridge axioms derived from the SSSOM mapping set ppeo-sosa.sssom.tsv, and introduces a small number of new terms needed for sensor-enriched, MIAPPE-compliant metadata (the MIAFPE template). Closed-world completeness checks (required fields) are deliberately not encoded here but in the companion SHACL shapes (miappexsosa-shapes.ttl).</dcterms:description>
+        <dcterms:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>
+        <dcterms:references rdf:resource="http://purl.org/ppeo/PPEO.owl"/>
+        <dcterms:references rdf:resource="http://www.w3.org/ns/sosa/"/>
+        <dcterms:references rdf:resource="http://www.w3.org/ns/ssn/"/>
+        <dcterms:title xml:lang="en">miappexsosa: MIAPPE (PPEO) x SOSA/SSN composition ontology</dcterms:title>
+        <vann:preferredNamespacePrefix>mxs</vann:preferredNamespacePrefix>
+        <vann:preferredNamespaceUri>https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#</vann:preferredNamespaceUri>
+        <rdfs:comment xml:lang="en">Design rule: OWL carries meaning (subsumption, definitions, property chains, disjointness); SHACL carries the MIAFPE template&apos;s completeness and format rules.</rdfs:comment>
+        <rdfs:seeAlso rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/mappings/ppeo-sosa.sssom.tsv"/>
+        <owl:versionInfo>0.1.0</owl:versionInfo>
+    </owl:Ontology>
     
 
 
@@ -26,10 +48,100 @@
     
 
 
-    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#MIAFPESynonym -->
+    <!-- http://purl.org/dc/terms/created -->
 
-    <owl:AnnotationProperty rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#MIAFPESynonym">
-        <rdfs:comment>Tag to identify Values in MIAFPE Checklist</rdfs:comment>
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/created"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/creator -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/creator"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/description -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/description"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/license -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/license"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/references -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/references"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/source -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/source"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/title -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/title"/>
+    
+
+
+    <!-- http://purl.org/vocab/vann/preferredNamespacePrefix -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/vocab/vann/preferredNamespacePrefix"/>
+    
+
+
+    <!-- http://purl.org/vocab/vann/preferredNamespaceUri -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/vocab/vann/preferredNamespaceUri"/>
+    
+
+
+    <!-- http://www.w3.org/2004/02/skos/core#definition -->
+
+    <owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#definition"/>
+    
+
+
+    <!-- http://www.w3.org/2004/02/skos/core#editorialNote -->
+
+    <owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#editorialNote"/>
+    
+
+
+    <!-- http://www.w3.org/2004/02/skos/core#example -->
+
+    <owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#example"/>
+    
+
+
+    <!-- http://www.w3.org/2004/02/skos/core#note -->
+
+    <owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#note"/>
+    
+
+
+    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#mappingConfidence -->
+
+    <owl:AnnotationProperty rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#mappingConfidence">
+        <rdfs:isDefinedBy rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl"/>
+        <rdfs:label xml:lang="en">mapping confidence</rdfs:label>
+        <skos:definition xml:lang="en">Curator confidence (0-1) copied from the SSSOM row that justifies a bridge axiom.</skos:definition>
+    </owl:AnnotationProperty>
+    
+
+
+    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#mappingRecord -->
+
+    <owl:AnnotationProperty rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#mappingRecord">
+        <rdfs:isDefinedBy rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl"/>
+        <rdfs:label xml:lang="en">mapping record</rdfs:label>
+        <skos:definition xml:lang="en">Identifier of the SSSOM mapping record from which a bridge axiom was generated.</skos:definition>
     </owl:AnnotationProperty>
     
 
@@ -45,122 +157,247 @@
     
 
 
-    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasAffiliation -->
+    <!-- http://purl.org/ppeo/PPEO.owl#derivesFrom -->
 
-    <owl:ObjectProperty rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasAffiliation">
-        <rdfs:domain rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Person"/>
-        <rdfs:range rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Institution"/>
-        <rdfs:comment xml:lang="en">The institution the person belongs to.</rdfs:comment>
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http://purl.org/ppeo/PPEO.owl#hasAffiliation</rdfs:isDefinedBy>
-        <rdfs:label xml:lang="en">Affiliation</rdfs:label>
-    </owl:ObjectProperty>
+    <rdf:Description rdf:about="http://purl.org/ppeo/PPEO.owl#derivesFrom">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/ns/sosa/isSampleOf"/>
+    </rdf:Description>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="http://purl.org/ppeo/PPEO.owl#derivesFrom"/>
+        <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#subPropertyOf"/>
+        <owl:annotatedTarget rdf:resource="http://www.w3.org/ns/sosa/isSampleOf"/>
+        <dcterms:source>ppeo-sosa.sssom.tsv mxsmap:R022</dcterms:source>
+        <rdfs:comment xml:lang="en">Relates a sample to the observation unit it represents. Both properties are single-valued (PPEO: exactly 1; SSN: functional), so the bridge is consistent.</rdfs:comment>
+        <mappingConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.9</mappingConfidence>
+        <mappingRecord>mxsmap:R022</mappingRecord>
+    </owl:Axiom>
     
 
 
-    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasContactInstitution -->
+    <!-- http://purl.org/ppeo/PPEO.owl#hasDataFile -->
 
-    <owl:ObjectProperty rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasContactInstitution">
-        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-        <rdfs:domain rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Study"/>
-        <rdfs:range rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Institution"/>
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http://purl.org/ppeo/ppeo.owl#hasContactInstitution</rdfs:isDefinedBy>
-        <rdfs:label xml:lang="en">Contact Institution</rdfs:label>
-    </owl:ObjectProperty>
+    <rdf:Description rdf:about="http://purl.org/ppeo/PPEO.owl#hasDataFile">
+        <rdfs:subPropertyOf rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasDataFile"/>
+    </rdf:Description>
     
 
 
-    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasCountry -->
+    <!-- http://purl.org/ppeo/PPEO.owl#hasObservedSubject -->
 
-    <owl:ObjectProperty rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasCountry">
-        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-        <rdfs:range rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Country"/>
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http://purl.org/ppeo/ppeo.owl#hasCountry</rdfs:isDefinedBy>
-    </owl:ObjectProperty>
+    <rdf:Description rdf:about="http://purl.org/ppeo/PPEO.owl#hasObservedSubject">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/ns/sosa/hasFeatureOfInterest"/>
+    </rdf:Description>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="http://purl.org/ppeo/PPEO.owl#hasObservedSubject"/>
+        <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#subPropertyOf"/>
+        <owl:annotatedTarget rdf:resource="http://www.w3.org/ns/sosa/hasFeatureOfInterest"/>
+        <dcterms:source>ppeo-sosa.sssom.tsv mxsmap:R019</dcterms:source>
+        <rdfs:comment xml:lang="en">Relates an observation to the entity whose property was estimated.</rdfs:comment>
+        <mappingConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.95</mappingConfidence>
+        <mappingRecord>mxsmap:R019</mappingRecord>
+    </owl:Axiom>
+    
+
+
+    <!-- http://purl.org/ppeo/PPEO.owl#hasVariable -->
+
+    <rdf:Description rdf:about="http://purl.org/ppeo/PPEO.owl#hasVariable">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/ns/sosa/observedProperty"/>
+    </rdf:Description>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="http://purl.org/ppeo/PPEO.owl#hasVariable"/>
+        <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#subPropertyOf"/>
+        <owl:annotatedTarget rdf:resource="http://www.w3.org/ns/sosa/observedProperty"/>
+        <dcterms:source>ppeo-sosa.sssom.tsv mxsmap:R021</dcterms:source>
+        <rdfs:comment xml:lang="en">Relates an observation to what was observed.</rdfs:comment>
+        <mappingConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.9</mappingConfidence>
+        <mappingRecord>mxsmap:R021</mappingRecord>
+    </owl:Axiom>
+    
+
+
+    <!-- http://purl.org/ppeo/PPEO.owl#isSubjectOfObservation -->
+
+    <rdf:Description rdf:about="http://purl.org/ppeo/PPEO.owl#isSubjectOfObservation">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/ns/sosa/isFeatureOfInterestOf"/>
+    </rdf:Description>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="http://purl.org/ppeo/PPEO.owl#isSubjectOfObservation"/>
+        <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#subPropertyOf"/>
+        <owl:annotatedTarget rdf:resource="http://www.w3.org/ns/sosa/isFeatureOfInterestOf"/>
+        <dcterms:source>ppeo-sosa.sssom.tsv mxsmap:R020</dcterms:source>
+        <rdfs:comment xml:lang="en">Inverse of the previous row (entailed, stated for completeness).</rdfs:comment>
+        <mappingConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.95</mappingConfidence>
+        <mappingRecord>mxsmap:R020</mappingRecord>
+    </owl:Axiom>
+    
+
+
+    <!-- http://www.w3.org/ns/sosa/madeByActuator -->
+
+    <rdf:Description rdf:about="http://www.w3.org/ns/sosa/madeByActuator">
+        <rdfs:subPropertyOf rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#madeBySystem"/>
+    </rdf:Description>
+    
+
+
+    <!-- http://www.w3.org/ns/sosa/madeBySampler -->
+
+    <rdf:Description rdf:about="http://www.w3.org/ns/sosa/madeBySampler">
+        <rdfs:subPropertyOf rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#madeBySystem"/>
+    </rdf:Description>
+    
+
+
+    <!-- http://www.w3.org/ns/sosa/madeBySensor -->
+
+    <rdf:Description rdf:about="http://www.w3.org/ns/sosa/madeBySensor">
+        <rdfs:subPropertyOf rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#madeBySystem"/>
+    </rdf:Description>
     
 
 
     <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasDataFile -->
 
     <owl:ObjectProperty rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasDataFile">
-        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-        <rdfs:range rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#DataFile"/>
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http://purl.org/ppeo/ppeo.owl#hasDataFile</rdfs:isDefinedBy>
+        <rdfs:range rdf:resource="http://purl.org/ppeo/PPEO.owl#data_file"/>
+        <dcterms:source>MIAFPE template: &apos;Investigation Level Files&apos;, &apos;Spatial Reference Files&apos;, &apos;Experimental Design Map&apos;, &apos;Related Files&apos;, &apos;Data Files&apos;</dcterms:source>
+        <rdfs:comment xml:lang="en">Domain-free super-property of ppeo:hasDataFile. ppeo:hasDataFile has rdfs:domain ppeo:study, so using it on an investigation or a sensor would make a reasoner classify that entity as a study. Use mxs:hasDataFile for every subject that is not a study.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl"/>
+        <rdfs:label xml:lang="en">has data file</rdfs:label>
+        <skos:definition xml:lang="en">Relates any described entity (investigation, study, location, environment, system, platform, sensor, experimental design ...) to a data file that documents it.</skos:definition>
     </owl:ObjectProperty>
     
 
 
-    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasExperimentalDesign -->
+    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasImplementedInput -->
 
-    <owl:ObjectProperty rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasExperimentalDesign">
-        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-        <rdfs:domain rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Study"/>
-        <rdfs:range rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#ExperimentalDesign"/>
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http://purl.org/ppeo/ppeo.owl#hasExperimentalDesign</rdfs:isDefinedBy>
+    <owl:ObjectProperty rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasImplementedInput">
+        <owl:propertyChainAxiom rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.w3.org/ns/ssn/implements"/>
+            <rdf:Description rdf:about="http://www.w3.org/ns/ssn/hasInput"/>
+        </owl:propertyChainAxiom>
+        <dcterms:source>MIAFPE template: System / &apos;Input&apos;</dcterms:source>
+        <rdfs:isDefinedBy rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl"/>
+        <rdfs:label xml:lang="en">has implemented input</rdfs:label>
+        <skos:definition xml:lang="en">Relates a system to an input of a procedure that the system implements.</skos:definition>
     </owl:ObjectProperty>
     
 
 
-    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasGrowthFacility -->
+    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasImplementedOutput -->
 
-    <owl:ObjectProperty rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasGrowthFacility">
-        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-        <rdfs:domain rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Study"/>
-        <rdfs:range rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#GrowthFacility"/>
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http://purl.org/ppeo/ppeo.owl#hasGrowthFacility</rdfs:isDefinedBy>
+    <owl:ObjectProperty rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasImplementedOutput">
+        <owl:propertyChainAxiom rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.w3.org/ns/ssn/implements"/>
+            <rdf:Description rdf:about="http://www.w3.org/ns/ssn/hasOutput"/>
+        </owl:propertyChainAxiom>
+        <dcterms:source>MIAFPE template: System / &apos;Output&apos;</dcterms:source>
+        <rdfs:isDefinedBy rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl"/>
+        <rdfs:label xml:lang="en">has implemented output</rdfs:label>
+        <skos:definition xml:lang="en">Relates a system to an output of a procedure that the system implements.</skos:definition>
     </owl:ObjectProperty>
     
 
 
-    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasLocation -->
+    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasResultDataFile -->
 
-    <owl:ObjectProperty rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasLocation">
-        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-        <rdfs:range rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Location"/>
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http://purl.org/ppeo/ppeo.owl#hasLocation</rdfs:isDefinedBy>
+    <owl:ObjectProperty rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasResultDataFile">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/ns/sosa/hasResult"/>
+        <rdfs:subPropertyOf rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasDataFile"/>
+        <rdfs:domain rdf:resource="http://www.w3.org/ns/sosa/Observation"/>
+        <rdfs:range rdf:resource="http://purl.org/ppeo/PPEO.owl#data_file"/>
+        <dcterms:source>MIAFPE template: Observation / &apos;Results&apos;</dcterms:source>
+        <rdfs:isDefinedBy rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl"/>
+        <rdfs:label xml:lang="en">has result data file</rdfs:label>
+        <skos:definition xml:lang="en">Relates an observation to a data file that holds its result (for example an image, a time series or a table of values).</skos:definition>
     </owl:ObjectProperty>
     
 
 
-    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasPart -->
+    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#involvesDeployment -->
 
-    <owl:ObjectProperty rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasPart">
-        <owl:inverseOf rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#partOf"/>
-        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#InverseFunctionalProperty"/>
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http://purl.org/ppeo/ppeo.owl#hasPart</rdfs:isDefinedBy>
+    <owl:ObjectProperty rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#involvesDeployment">
+        <rdfs:domain rdf:resource="http://purl.org/ppeo/PPEO.owl#study"/>
+        <rdfs:range rdf:resource="http://www.w3.org/ns/ssn/Deployment"/>
+        <rdfs:isDefinedBy rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl"/>
+        <rdfs:label xml:lang="en">involves deployment</rdfs:label>
+        <skos:definition xml:lang="en">Relates a study to a deployment of sensing, sampling or actuating systems carried out for it.</skos:definition>
     </owl:ObjectProperty>
     
 
 
-    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasRole -->
+    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#isMonitoredBy -->
 
-    <owl:ObjectProperty rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasRole">
-        <owl:inverseOf rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#isRoleOf"/>
-        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#InverseFunctionalProperty"/>
-        <rdfs:domain rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Person"/>
-        <rdfs:range rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Role"/>
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http://purl.org/ppeo/PPEO.owl#hasRole</rdfs:isDefinedBy>
+    <owl:ObjectProperty rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#isMonitoredBy">
+        <rdfs:domain rdf:resource="http://purl.org/ppeo/PPEO.owl#environment_parameter"/>
+        <rdfs:range rdf:resource="http://www.w3.org/ns/sosa/Observation"/>
+        <rdfs:comment xml:lang="en">Connects the summary value reported in MIAPPE (e.g. &apos;air temperature 22 degC&apos;) with the underlying time series.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl"/>
+        <rdfs:label xml:lang="en">is monitored by</rdfs:label>
+        <skos:definition xml:lang="en">Relates a MIAPPE environment parameter to a sensor observation that measured it during the study.</skos:definition>
     </owl:ObjectProperty>
     
 
 
-    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#isRoleOf -->
+    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#madeBySystem -->
 
-    <owl:ObjectProperty rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#isRoleOf">
-        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#InverseFunctionalProperty"/>
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http://purl.org/ppeo/PPEO.owl#isRoleOf</rdfs:isDefinedBy>
+    <owl:ObjectProperty rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#madeBySystem">
+        <rdfs:range rdf:resource="http://www.w3.org/ns/ssn/System"/>
+        <dcterms:source>MIAFPE template: Observation / &apos;System ID&apos;</dcterms:source>
+        <rdfs:comment xml:lang="en">Super-property of sosa:madeBySensor, sosa:madeByActuator and sosa:madeBySampler, so that template rows that only know a generic &apos;System ID&apos; can still be stated.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl"/>
+        <rdfs:label xml:lang="en">made by system</rdfs:label>
+        <skos:definition xml:lang="en">Relates an observation, actuation or sampling to the system (sensor, actuator, sampler or composite system) that carried it out.</skos:definition>
     </owl:ObjectProperty>
     
 
 
-    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#partOf -->
+    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#observedTrait -->
 
-    <owl:ObjectProperty rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#partOf">
-        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#InverseFunctionalProperty"/>
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http://purl.org/ppeo/ppeo.owl#partOf</rdfs:isDefinedBy>
+    <owl:ObjectProperty rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#observedTrait">
+        <rdfs:range rdf:resource="http://purl.org/ppeo/PPEO.owl#trait"/>
+        <owl:propertyChainAxiom rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.w3.org/ns/sosa/observedProperty"/>
+            <rdf:Description rdf:about="http://purl.org/ppeo/PPEO.owl#hasTrait"/>
+        </owl:propertyChainAxiom>
+        <rdfs:comment xml:lang="en">Deliberately NOT a sub-property of sosa:observedProperty: sosa:observedProperty carries an exact cardinality restriction in SSN, and OWL 2 DL forbids cardinality restrictions on properties that are the result of a property chain (non-simple properties).</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl"/>
+        <rdfs:label xml:lang="en">observed trait</rdfs:label>
+        <skos:definition xml:lang="en">Relates an observation to the trait of its observed variable, independent of method and scale.</skos:definition>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#usedMethod -->
+
+    <owl:ObjectProperty rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#usedMethod">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/ns/sosa/usedProcedure"/>
+        <rdfs:range rdf:resource="http://purl.org/ppeo/PPEO.owl#method"/>
+        <owl:propertyChainAxiom rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.w3.org/ns/sosa/observedProperty"/>
+            <rdf:Description rdf:about="http://purl.org/ppeo/PPEO.owl#hasMethod"/>
+        </owl:propertyChainAxiom>
+        <rdfs:comment xml:lang="en">Inferred: observation sosa:observedProperty v (or ppeo:hasVariable v, its sub-property), v ppeo:hasMethod m  =&gt;  observation mxs:usedMethod m, and hence sosa:usedProcedure m. Allowed in OWL 2 DL because sosa:usedProcedure is not used in any cardinality restriction of SSN 2017; sosa:observedProperty may appear in the chain because the chain only makes the super-property non-simple.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl"/>
+        <rdfs:label xml:lang="en">used method</rdfs:label>
+        <skos:definition xml:lang="en">Relates an observation to the measurement method of its observed variable.</skos:definition>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#usesSystem -->
+
+    <owl:ObjectProperty rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#usesSystem">
+        <rdfs:range rdf:resource="http://www.w3.org/ns/ssn/System"/>
+        <owl:propertyChainAxiom rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://purl.org/ppeo/PPEO.owl#hasPart"/>
+            <rdf:Description rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#madeBySystem"/>
+        </owl:propertyChainAxiom>
+        <rdfs:comment xml:lang="en">Inferred, never asserted: study ppeo:hasPart observation, observation mxs:madeBySystem system  =&gt;  study mxs:usesSystem system.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl"/>
+        <rdfs:label xml:lang="en">uses system</rdfs:label>
+        <skos:definition xml:lang="en">Relates a whole (typically a study) to a system that made an observation, actuation or sampling which is part of that whole.</skos:definition>
     </owl:ObjectProperty>
     
 
@@ -176,111 +413,24 @@
     
 
 
-    <!-- http://www.w3.org/2002/07/owl#topDataProperty -->
+    <!-- http://purl.org/ppeo/PPEO.owl#hasVersion -->
 
-    <rdf:Description rdf:about="http://www.w3.org/2002/07/owl#topDataProperty">
-        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdf:Description rdf:about="http://purl.org/ppeo/PPEO.owl#hasVersion">
+        <rdfs:subPropertyOf rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasVersion"/>
     </rdf:Description>
     
 
 
-    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasAssociatedPublication -->
+    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasCrossrefFunderID -->
 
-    <owl:DatatypeProperty rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasAssociatedPublication">
-        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-        <rdfs:domain rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Investigation"/>
-        <rdfs:range>
-            <rdfs:Datatype>
-                <owl:unionOf rdf:parseType="Collection">
-                    <rdf:Description rdf:about="http://www.w3.org/2001/XMLSchema#anyURI"/>
-                    <rdf:Description rdf:about="http://www.w3.org/2001/XMLSchema#string"/>
-                </owl:unionOf>
-            </rdfs:Datatype>
-        </rdfs:range>
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http://www.w3.org/ns/ssn/systems/Conditionhttp://purl.org/ppeo/PPEO.owl#hasAssociatedPublication</rdfs:isDefinedBy>
-        <rdfs:label xml:lang="en">An identifier for a literature publication where the investigation is described. Use of DOIs is recommended (In case of more than 1 use semicolon-separated format).</rdfs:label>
-        <rdfs:label xml:lang="en">Associated Publication</rdfs:label>
-    </owl:DatatypeProperty>
-    
-
-
-    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasCrossrefID -->
-
-    <owl:DatatypeProperty rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasCrossrefID">
-        <rdfs:subPropertyOf rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasExternalIdentifier"/>
-        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-        <rdfs:domain rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Institution"/>
-        <rdfs:range>
-            <rdfs:Datatype>
-                <owl:unionOf rdf:parseType="Collection">
-                    <rdf:Description rdf:about="http://www.w3.org/2001/XMLSchema#anyURI"/>
-                    <rdf:Description rdf:about="http://www.w3.org/2001/XMLSchema#string"/>
-                </owl:unionOf>
-            </rdfs:Datatype>
-        </rdfs:range>
-    </owl:DatatypeProperty>
-    
-
-
-    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasDateTime -->
-
-    <owl:DatatypeProperty rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasDateTime">
-        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http://purl.org/ppeo/PPEO.owl#hasDateTime</rdfs:isDefinedBy>
-    </owl:DatatypeProperty>
-    
-
-
-    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasDescription -->
-
-    <owl:DatatypeProperty rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasDescription">
-        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http://purl.org/ppeo/ppeo.owl#hasDescription</rdfs:isDefinedBy>
-    </owl:DatatypeProperty>
-    
-
-
-    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasDigitalLocation -->
-
-    <owl:DatatypeProperty rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasDigitalLocation">
-        <rdfs:domain rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#DataFile"/>
+    <owl:DatatypeProperty rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasCrossrefFunderID">
+        <rdfs:subPropertyOf rdf:resource="http://purl.org/ppeo/PPEO.owl#hasExternalIdentifier"/>
+        <rdfs:domain rdf:resource="http://purl.org/ppeo/PPEO.owl#institution"/>
         <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#anyURI"/>
-        <rdfs:comment xml:lang="en">The location of the file in the form of a URI or, if the file is contained within a local MIAPPE submission (e.g. ISA-Tab), a path or file name.</rdfs:comment>
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http://purl.org/ppeo/PPEO.owl#hasDigitalLocation</rdfs:isDefinedBy>
-        <rdfs:label>has digital location</rdfs:label>
-    </owl:DatatypeProperty>
-    
-
-
-    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasEmailContact -->
-
-    <owl:DatatypeProperty rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasEmailContact">
-        <rdfs:domain rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Person"/>
-        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http://purl.org/ppeo/PPEO.owl#hasEmailContact</rdfs:isDefinedBy>
-    </owl:DatatypeProperty>
-    
-
-
-    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasEndDateTime -->
-
-    <owl:DatatypeProperty rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasEndDateTime">
-        <rdfs:subPropertyOf rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasDateTime"/>
-        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http://purl.org/ppeo/PPEO.owl#hasEndDateTime</rdfs:isDefinedBy>
-    </owl:DatatypeProperty>
-    
-
-
-    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasExternalIdentifier -->
-
-    <owl:DatatypeProperty rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasExternalIdentifier">
-        <rdfs:subPropertyOf rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasIdentifier"/>
-        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-        <rdfs:comment xml:lang="en">An identifier from another public resource, such as an ontology or database, either in the form of an accession number, or in the form of a URI. An external identifier should be globally unique.</rdfs:comment>
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http://purl.org/ppeo/ppeo.owl#hasExternalIdentifier</rdfs:isDefinedBy>
-        <rdfs:label xml:lang="en">has external identifier</rdfs:label>
+        <dcterms:source>MIAFPE template: Institution / &apos;Crossref ID&apos;</dcterms:source>
+        <rdfs:isDefinedBy rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl"/>
+        <rdfs:label xml:lang="en">has Crossref Funder ID</rdfs:label>
+        <skos:definition xml:lang="en">Crossref Funder Registry identifier of an institution, written as a DOI IRI (https://doi.org/10.13039/...).</skos:definition>
     </owl:DatatypeProperty>
     
 
@@ -288,77 +438,28 @@
     <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasGRIDID -->
 
     <owl:DatatypeProperty rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasGRIDID">
-        <rdfs:subPropertyOf rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasExternalIdentifier"/>
-        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-        <rdfs:domain rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Institution"/>
-        <rdfs:range>
-            <rdfs:Datatype>
-                <owl:unionOf rdf:parseType="Collection">
-                    <rdf:Description rdf:about="http://www.w3.org/2001/XMLSchema#anyURI"/>
-                    <rdf:Description rdf:about="http://www.w3.org/2001/XMLSchema#string"/>
-                </owl:unionOf>
-            </rdfs:Datatype>
-        </rdfs:range>
-    </owl:DatatypeProperty>
-    
-
-
-    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasINSIID -->
-
-    <owl:DatatypeProperty rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasINSIID">
-        <rdfs:subPropertyOf rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasExternalIdentifier"/>
-        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-        <rdfs:domain rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Institution"/>
-        <rdfs:range>
-            <rdfs:Datatype>
-                <owl:unionOf rdf:parseType="Collection">
-                    <rdf:Description rdf:about="http://www.w3.org/2001/XMLSchema#anyURI"/>
-                    <rdf:Description rdf:about="http://www.w3.org/2001/XMLSchema#string"/>
-                </owl:unionOf>
-            </rdfs:Datatype>
-        </rdfs:range>
-    </owl:DatatypeProperty>
-    
-
-
-    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasIdentifier -->
-
-    <owl:DatatypeProperty rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasIdentifier">
-        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-        <rdfs:range>
-            <rdfs:Datatype>
-                <owl:unionOf rdf:parseType="Collection">
-                    <rdf:Description rdf:about="http://www.w3.org/2001/XMLSchema#anyURI"/>
-                    <rdf:Description rdf:about="http://www.w3.org/2001/XMLSchema#string"/>
-                </owl:unionOf>
-            </rdfs:Datatype>
-        </rdfs:range>
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http://purl.org/ppeo/ppeo.owl#hasIdentifier</rdfs:isDefinedBy>
-        <rdfs:label>has identifier</rdfs:label>
-    </owl:DatatypeProperty>
-    
-
-
-    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasInstituteCode -->
-
-    <owl:DatatypeProperty rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasInstituteCode">
-        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-        <rdfs:domain rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Institution"/>
+        <rdfs:subPropertyOf rdf:resource="http://purl.org/ppeo/PPEO.owl#hasExternalIdentifier"/>
+        <rdfs:domain rdf:resource="http://purl.org/ppeo/PPEO.owl#institution"/>
         <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http://purl.org/ppeo/PPEO.owl#hasInstituteCode</rdfs:isDefinedBy>
+        <dcterms:source>MIAFPE template: Institution / &apos;GRID Identifier&apos;</dcterms:source>
+        <rdfs:isDefinedBy rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl"/>
+        <rdfs:label xml:lang="en">has GRID ID</rdfs:label>
+        <skos:definition xml:lang="en">Global Research Identifier Database identifier of an institution (legacy, e.g. grid.8385.6).</skos:definition>
+        <skos:editorialNote xml:lang="en">GRID stopped public releases in 2021 and handed over to ROR; keep for legacy records only and prefer mxs:hasRORID.</skos:editorialNote>
     </owl:DatatypeProperty>
     
 
 
-    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasLicense -->
+    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasISNI -->
 
-    <owl:DatatypeProperty rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasLicense">
-        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-        <rdfs:domain rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#DataFile"/>
-        <rdfs:domain rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Investigation"/>
+    <owl:DatatypeProperty rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasISNI">
+        <rdfs:subPropertyOf rdf:resource="http://purl.org/ppeo/PPEO.owl#hasExternalIdentifier"/>
         <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http://purl.org/ppeo/PPEO.owl#hasLicense</rdfs:isDefinedBy>
-        <rdfs:label xml:lang="en">has license</rdfs:label>
+        <dcterms:source>MIAFPE template: Institution / &apos;ISNI Identifier&apos;</dcterms:source>
+        <rdfs:isDefinedBy rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl"/>
+        <rdfs:label xml:lang="en">has ISNI</rdfs:label>
+        <skos:definition xml:lang="en">International Standard Name Identifier of an institution or person.</skos:definition>
+        <skos:editorialNote xml:lang="en">The template spells this field &apos;hasINSIID&apos;; renamed to the correct acronym ISNI.</skos:editorialNote>
     </owl:DatatypeProperty>
     
 
@@ -366,20 +467,33 @@
     <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasMIAFPEVersion -->
 
     <owl:DatatypeProperty rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasMIAFPEVersion">
-        <rdfs:subPropertyOf rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasVersion"/>
         <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-        <rdfs:domain rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Investigation"/>
+        <rdfs:domain rdf:resource="http://purl.org/ppeo/PPEO.owl#investigation"/>
         <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <dcterms:source>MIAFPE template: Investigation / &apos;MIAFPE Version&apos;</dcterms:source>
+        <rdfs:isDefinedBy rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl"/>
+        <rdfs:label xml:lang="en">has MIAFPE version</rdfs:label>
+        <skos:definition xml:lang="en">Version of the MIAFPE metadata template the investigation complies with.</skos:definition>
     </owl:DatatypeProperty>
     
 
 
-    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasName -->
+    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasModel -->
 
-    <owl:DatatypeProperty rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasName">
-        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#short"/>
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http://purl.org/ppeo/ppeo.owl#hasName</rdfs:isDefinedBy>
+    <owl:DatatypeProperty rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasModel">
+        <rdfs:domain>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.w3.org/ns/sosa/Platform"/>
+                    <rdf:Description rdf:about="http://www.w3.org/ns/ssn/System"/>
+                </owl:unionOf>
+            </owl:Class>
+        </rdfs:domain>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <dcterms:source>MIAFPE template: Platform / Sensor &apos;Model&apos;</dcterms:source>
+        <rdfs:isDefinedBy rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl"/>
+        <rdfs:label xml:lang="en">has model</rdfs:label>
+        <skos:definition xml:lang="en">Manufacturer model designation of a system or platform.</skos:definition>
     </owl:DatatypeProperty>
     
 
@@ -387,27 +501,13 @@
     <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasORCID -->
 
     <owl:DatatypeProperty rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasORCID">
-        <rdfs:subPropertyOf rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasExternalIdentifier"/>
-        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-        <rdfs:domain rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Person"/>
-        <rdfs:range>
-            <rdfs:Datatype>
-                <owl:unionOf rdf:parseType="Collection">
-                    <rdf:Description rdf:about="http://www.w3.org/2001/XMLSchema#anyURI"/>
-                    <rdf:Description rdf:about="http://www.w3.org/2001/XMLSchema#string"/>
-                </owl:unionOf>
-            </rdfs:Datatype>
-        </rdfs:range>
-    </owl:DatatypeProperty>
-    
-
-
-    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasPublicReleaseDate -->
-
-    <owl:DatatypeProperty rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasPublicReleaseDate">
-        <rdfs:subPropertyOf rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasDateTime"/>
-        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http://purl.org/ppeo/PPEO.owl#hasPublicReleaseDate</rdfs:isDefinedBy>
+        <rdfs:subPropertyOf rdf:resource="http://purl.org/ppeo/PPEO.owl#hasExternalIdentifier"/>
+        <rdfs:domain rdf:resource="http://purl.org/ppeo/PPEO.owl#person"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#anyURI"/>
+        <dcterms:source>MIAFPE template: Person / &apos;ORCID&apos;</dcterms:source>
+        <rdfs:isDefinedBy rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl"/>
+        <rdfs:label xml:lang="en">has ORCID</rdfs:label>
+        <skos:definition xml:lang="en">ORCID iD of a person, written as an https://orcid.org/ IRI.</skos:definition>
     </owl:DatatypeProperty>
     
 
@@ -415,46 +515,13 @@
     <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasRORID -->
 
     <owl:DatatypeProperty rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasRORID">
-        <rdfs:subPropertyOf rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasExternalIdentifier"/>
-        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-        <rdfs:domain rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Institution"/>
-        <rdfs:range>
-            <rdfs:Datatype>
-                <owl:unionOf rdf:parseType="Collection">
-                    <rdf:Description rdf:about="http://www.w3.org/2001/XMLSchema#anyURI"/>
-                    <rdf:Description rdf:about="http://www.w3.org/2001/XMLSchema#string"/>
-                </owl:unionOf>
-            </rdfs:Datatype>
-        </rdfs:range>
-    </owl:DatatypeProperty>
-    
-
-
-    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasStartDateTime -->
-
-    <owl:DatatypeProperty rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasStartDateTime">
-        <rdfs:subPropertyOf rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasDateTime"/>
-        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http://purl.org/ppeo/PPEO.owl#hasStartDateTime</rdfs:isDefinedBy>
-    </owl:DatatypeProperty>
-    
-
-
-    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasSubmissionDate -->
-
-    <owl:DatatypeProperty rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasSubmissionDate">
-        <rdfs:subPropertyOf rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasDateTime"/>
-        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http://purl.org/ppeo/PPEO.owl#hasSubmissionDate</rdfs:isDefinedBy>
-    </owl:DatatypeProperty>
-    
-
-
-    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasValue -->
-
-    <owl:DatatypeProperty rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasValue">
-        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http://purl.org/ppeo/PPEO.owl#hasValue</rdfs:isDefinedBy>
+        <rdfs:subPropertyOf rdf:resource="http://purl.org/ppeo/PPEO.owl#hasExternalIdentifier"/>
+        <rdfs:domain rdf:resource="http://purl.org/ppeo/PPEO.owl#institution"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#anyURI"/>
+        <dcterms:source>MIAFPE template: Institution / &apos;ROR Identifier&apos;</dcterms:source>
+        <rdfs:isDefinedBy rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl"/>
+        <rdfs:label xml:lang="en">has ROR ID</rdfs:label>
+        <skos:definition xml:lang="en">Research Organization Registry identifier of an institution, written as an https://ror.org/ IRI.</skos:definition>
     </owl:DatatypeProperty>
     
 
@@ -462,27 +529,25 @@
     <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasVersion -->
 
     <owl:DatatypeProperty rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasVersion">
-        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
         <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http://purl.org/ppeo/ppeo.owl#hasVersion</rdfs:isDefinedBy>
+        <dcterms:source>MIAFPE template: &apos;Dataset Version&apos;, Platform/Sensor &apos;Version&apos;</dcterms:source>
+        <rdfs:comment xml:lang="en">Domain-free super-property of ppeo:hasVersion (whose domain is ppeo:data_file).</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl"/>
+        <rdfs:label xml:lang="en">has version</rdfs:label>
+        <skos:definition xml:lang="en">Version label of a dataset, data file, platform, sensor or software.</skos:definition>
     </owl:DatatypeProperty>
     
 
 
-    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasWikiID -->
+    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasWikidataID -->
 
-    <owl:DatatypeProperty rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasWikiID">
-        <rdfs:subPropertyOf rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasExternalIdentifier"/>
-        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-        <rdfs:domain rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Institution"/>
-        <rdfs:range>
-            <rdfs:Datatype>
-                <owl:unionOf rdf:parseType="Collection">
-                    <rdf:Description rdf:about="http://www.w3.org/2001/XMLSchema#anyURI"/>
-                    <rdf:Description rdf:about="http://www.w3.org/2001/XMLSchema#string"/>
-                </owl:unionOf>
-            </rdfs:Datatype>
-        </rdfs:range>
+    <owl:DatatypeProperty rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasWikidataID">
+        <rdfs:subPropertyOf rdf:resource="http://purl.org/ppeo/PPEO.owl#hasExternalIdentifier"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#anyURI"/>
+        <dcterms:source>MIAFPE template: Institution / &apos;WikiData Identifier&apos;</dcterms:source>
+        <rdfs:isDefinedBy rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl"/>
+        <rdfs:label xml:lang="en">has Wikidata ID</rdfs:label>
+        <skos:definition xml:lang="en">Wikidata entity IRI of an institution (https://www.wikidata.org/entity/Q...).</skos:definition>
     </owl:DatatypeProperty>
     
 
@@ -498,684 +563,412 @@
     
 
 
-    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#BiologicalMaterial -->
+    <!-- http://purl.org/ppeo/PPEO.owl#biological_material -->
 
-    <owl:Class rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#BiologicalMaterial">
-        <rdfs:subClassOf rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#FeatureOfInterest"/>
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http://purl.org/ppeo/ppeo.owl#biological_material</rdfs:isDefinedBy>
-    </owl:Class>
-    
-
-
-    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Condition -->
-
-    <owl:Class rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Condition">
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http://www.w3.org/ns/ssn/systems/Condition</rdfs:isDefinedBy>
-    </owl:Class>
-    
-
-
-    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Country -->
-
-    <owl:Class rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Country">
-        <rdfs:subClassOf rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Location"/>
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http://purl.org/ppeo/ppeo.owl#country</rdfs:isDefinedBy>
-    </owl:Class>
-    
-
-
-    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#DataFile -->
-
-    <owl:Class rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#DataFile">
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasDescription"/>
-                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
-                <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:subClassOf rdf:nodeID="genid26"/>
-        <rdfs:comment xml:lang="en">A Digital Data Object, which can be either singe files or Directories of files</rdfs:comment>
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http://purl.org/ppeo/ppeo.owl#data_file</rdfs:isDefinedBy>
-        <rdfs:label xml:lang="en">Data File</rdfs:label>
-    </owl:Class>
-    <owl:Restriction rdf:nodeID="genid26">
-        <owl:onProperty rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasIdentifier"/>
-        <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
-        <owl:onDataRange>
-            <rdfs:Datatype>
-                <owl:unionOf rdf:parseType="Collection">
-                    <rdf:Description rdf:about="http://www.w3.org/2001/XMLSchema#anyURI"/>
-                    <rdf:Description rdf:about="http://www.w3.org/2001/XMLSchema#string"/>
-                </owl:unionOf>
-            </rdfs:Datatype>
-        </owl:onDataRange>
-    </owl:Restriction>
+    <rdf:Description rdf:about="http://purl.org/ppeo/PPEO.owl#biological_material">
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/FeatureOfInterest"/>
+    </rdf:Description>
     <owl:Axiom>
-        <owl:annotatedSource rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#DataFile"/>
+        <owl:annotatedSource rdf:resource="http://purl.org/ppeo/PPEO.owl#biological_material"/>
         <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#subClassOf"/>
-        <owl:annotatedTarget rdf:nodeID="genid26"/>
-        <rdfs:comment xml:lang="en">Unique Identifier which acts as unambiguous link between Instances.</rdfs:comment>
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http://purl.org/ppeo/ppeo.owl#hasIdentifier</rdfs:isDefinedBy>
-        <rdfs:label xml:lang="en">Unique Identifier</rdfs:label>
+        <owl:annotatedTarget rdf:resource="http://www.w3.org/ns/sosa/FeatureOfInterest"/>
+        <dcterms:source>ppeo-sosa.sssom.tsv mxsmap:R003</dcterms:source>
+        <rdfs:comment xml:lang="en">The organism/accession whose properties are estimated is a feature of interest in the SOSA sense.</rdfs:comment>
+        <mappingConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.9</mappingConfidence>
+        <mappingRecord>mxsmap:R003</mappingRecord>
     </owl:Axiom>
     
 
 
-    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Deployment -->
+    <!-- http://purl.org/ppeo/PPEO.owl#method -->
 
-    <owl:Class rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Deployment"/>
+    <rdf:Description rdf:about="http://purl.org/ppeo/PPEO.owl#method">
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/Procedure"/>
+    </rdf:Description>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="http://purl.org/ppeo/PPEO.owl#method"/>
+        <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#subClassOf"/>
+        <owl:annotatedTarget rdf:resource="http://www.w3.org/ns/sosa/Procedure"/>
+        <dcterms:source>ppeo-sosa.sssom.tsv mxsmap:R007</dcterms:source>
+        <rdfs:comment xml:lang="en">A measurement method is a reusable procedure specifying how an observation is made.</rdfs:comment>
+        <mappingConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.9</mappingConfidence>
+        <mappingRecord>mxsmap:R007</mappingRecord>
+    </owl:Axiom>
     
 
 
-    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Environment -->
+    <!-- http://purl.org/ppeo/PPEO.owl#observation -->
 
-    <owl:Class rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Environment">
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http://purl.org/ppeo/ppeo.owl#environment</rdfs:isDefinedBy>
+    <rdf:Description rdf:about="http://purl.org/ppeo/PPEO.owl#observation">
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/Observation"/>
+    </rdf:Description>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="http://purl.org/ppeo/PPEO.owl#observation"/>
+        <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#subClassOf"/>
+        <owl:annotatedTarget rdf:resource="http://www.w3.org/ns/sosa/Observation"/>
+        <dcterms:source>ppeo-sosa.sssom.tsv mxsmap:R001</dcterms:source>
+        <rdfs:comment xml:lang="en">Both denote the act/record of estimating the value of a property of a subject. PPEO restricts the subject to an observation unit or sample and the property to an observed variable, so PPEO observation is the narrower concept.</rdfs:comment>
+        <mappingConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.95</mappingConfidence>
+        <mappingRecord>mxsmap:R001</mappingRecord>
+    </owl:Axiom>
+    
+
+
+    <!-- http://purl.org/ppeo/PPEO.owl#observation_unit -->
+
+    <rdf:Description rdf:about="http://purl.org/ppeo/PPEO.owl#observation_unit">
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/FeatureOfInterest"/>
+    </rdf:Description>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="http://purl.org/ppeo/PPEO.owl#observation_unit"/>
+        <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#subClassOf"/>
+        <owl:annotatedTarget rdf:resource="http://www.w3.org/ns/sosa/FeatureOfInterest"/>
+        <dcterms:source>ppeo-sosa.sssom.tsv mxsmap:R004</dcterms:source>
+        <rdfs:comment xml:lang="en">Plots, plants and pots are the subjects of MIAPPE observations (ppeo:hasObservedSubject), i.e. features of interest.</rdfs:comment>
+        <mappingConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.9</mappingConfidence>
+        <mappingRecord>mxsmap:R004</mappingRecord>
+    </owl:Axiom>
+    
+
+
+    <!-- http://purl.org/ppeo/PPEO.owl#observed_variable -->
+
+    <rdf:Description rdf:about="http://purl.org/ppeo/PPEO.owl#observed_variable">
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/ObservableProperty"/>
+    </rdf:Description>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="http://purl.org/ppeo/PPEO.owl#observed_variable"/>
+        <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#subClassOf"/>
+        <owl:annotatedTarget rdf:resource="http://www.w3.org/ns/sosa/ObservableProperty"/>
+        <dcterms:source>ppeo-sosa.sssom.tsv mxsmap:R005</dcterms:source>
+        <rdfs:comment xml:lang="en">A MIAPPE/Crop Ontology variable is trait + method + scale, i.e. a fully specified observable property; narrower than sosa:ObservableProperty. The template note &apos;equivalent to ObservedProperty&apos; was weakened to broadMatch because SOSA separates the procedure from the property.</rdfs:comment>
+        <mappingConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.8</mappingConfidence>
+        <mappingRecord>mxsmap:R005</mappingRecord>
+    </owl:Axiom>
+    
+
+
+    <!-- http://purl.org/ppeo/PPEO.owl#sample -->
+
+    <rdf:Description rdf:about="http://purl.org/ppeo/PPEO.owl#sample">
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/Sample"/>
+    </rdf:Description>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="http://purl.org/ppeo/PPEO.owl#sample"/>
+        <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#subClassOf"/>
+        <owl:annotatedTarget rdf:resource="http://www.w3.org/ns/sosa/Sample"/>
+        <dcterms:source>ppeo-sosa.sssom.tsv mxsmap:R002</dcterms:source>
+        <rdfs:comment xml:lang="en">A MIAPPE sample is a physical specimen (e.g. leaf disc) collected from an observation unit; SOSA Sample covers physical specimens as well as spatial and statistical samples.</rdfs:comment>
+        <mappingConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.95</mappingConfidence>
+        <mappingRecord>mxsmap:R002</mappingRecord>
+    </owl:Axiom>
+    
+
+
+    <!-- http://purl.org/ppeo/PPEO.owl#trait -->
+
+    <rdf:Description rdf:about="http://purl.org/ppeo/PPEO.owl#trait">
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/ObservableProperty"/>
+    </rdf:Description>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="http://purl.org/ppeo/PPEO.owl#trait"/>
+        <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#subClassOf"/>
+        <owl:annotatedTarget rdf:resource="http://www.w3.org/ns/sosa/ObservableProperty"/>
+        <dcterms:source>ppeo-sosa.sssom.tsv mxsmap:R006</dcterms:source>
+        <rdfs:comment xml:lang="en">A plant or environmental trait (e.g. plant height) is an observable quality of a feature of interest.</rdfs:comment>
+        <mappingConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.85</mappingConfidence>
+        <mappingRecord>mxsmap:R006</mappingRecord>
+    </owl:Axiom>
+    
+
+
+    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#ActuationEvent -->
+
+    <owl:Class rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#ActuationEvent">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://purl.org/ppeo/PPEO.owl#event"/>
+                    <rdf:Description rdf:about="http://www.w3.org/ns/sosa/Actuation"/>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:isDefinedBy rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl"/>
+        <rdfs:label xml:lang="en">actuation event</rdfs:label>
+        <skos:definition xml:lang="en">A MIAPPE event that was carried out by an actuator following a procedure, such as automated irrigation or fertigation.</skos:definition>
     </owl:Class>
     
 
 
-    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Event -->
+    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#DataProcessingProcedure -->
 
-    <owl:Class rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Event">
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http://purl.org/ppeo/ppeo.owl#event</rdfs:isDefinedBy>
+    <owl:Class rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#DataProcessingProcedure">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.w3.org/ns/sosa/Procedure"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.w3.org/ns/ssn/hasInput"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.org/ppeo/PPEO.owl#data_file"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.w3.org/ns/ssn/hasOutput"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.org/ppeo/PPEO.owl#data_file"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <dcterms:source>MIAFPE template: &apos;Procedure&apos; (future implementation, port for models and data-driven pipelines)</dcterms:source>
+        <rdfs:isDefinedBy rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl"/>
+        <rdfs:label xml:lang="en">data processing procedure</rdfs:label>
+        <skos:definition xml:lang="en">A procedure that takes at least one data file as input and produces at least one data file as output, such as an image-analysis pipeline or a model run.</skos:definition>
     </owl:Class>
     
 
 
-    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#ExperimentalDesign -->
+    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#EnvironmentalObservation -->
 
-    <owl:Class rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#ExperimentalDesign">
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http://purl.org/ppeo/ppeo.owl#experimental_design</rdfs:isDefinedBy>
+    <owl:Class rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#EnvironmentalObservation">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.w3.org/ns/sosa/Observation"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.w3.org/ns/sosa/hasFeatureOfInterest"/>
+                        <owl:someValuesFrom>
+                            <owl:Class>
+                                <owl:unionOf rdf:parseType="Collection">
+                                    <rdf:Description rdf:about="http://purl.org/ppeo/PPEO.owl#growth_facility"/>
+                                    <rdf:Description rdf:about="http://purl.org/ppeo/PPEO.owl#location"/>
+                                </owl:unionOf>
+                            </owl:Class>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">Disjointness of mxs:PhenotypicObservation and mxs:EnvironmentalObservation is entailed (one feature of interest per observation; the PPEO classes involved are pairwise disjoint), not asserted.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl"/>
+        <rdfs:label xml:lang="en">environmental observation</rdfs:label>
+        <skos:definition xml:lang="en">An observation whose feature of interest is a growth facility or a location, i.e. an observation of the growing environment rather than of the plants.</skos:definition>
+        <skos:example xml:lang="en">Air temperature in greenhouse compartment 4 recorded every 10 minutes by a climate sensor.</skos:example>
     </owl:Class>
     
 
 
-    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Factor -->
+    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#InputDataFile -->
 
-    <owl:Class rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Factor">
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http://purl.org/ppeo/ppeo.owl#factor</rdfs:isDefinedBy>
+    <owl:Class rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#InputDataFile">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://purl.org/ppeo/PPEO.owl#data_file"/>
+                    <rdf:Description rdf:about="http://www.w3.org/ns/ssn/Input"/>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:isDefinedBy rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl"/>
+        <rdfs:label xml:lang="en">input data file</rdfs:label>
+        <skos:definition xml:lang="en">A data file that is an input of at least one procedure.</skos:definition>
     </owl:Class>
     
 
 
-    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#FactorValue -->
+    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#IntermediateDataFile -->
 
-    <owl:Class rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#FactorValue">
-        <rdfs:subClassOf rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Factor"/>
+    <owl:Class rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#IntermediateDataFile">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#InputDataFile"/>
+                    <rdf:Description rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#OutputDataFile"/>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:isDefinedBy rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl"/>
+        <rdfs:label xml:lang="en">intermediate data file</rdfs:label>
+        <skos:definition xml:lang="en">A data file that is the output of one procedure and the input of another, i.e. a link in a processing chain.</skos:definition>
     </owl:Class>
     
 
 
-    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#FeatureOfInterest -->
+    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#ManualObservation -->
 
-    <owl:Class rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#FeatureOfInterest"/>
-    
-
-
-    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#GrowthFacility -->
-
-    <owl:Class rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#GrowthFacility">
-        <rdfs:subClassOf rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Location"/>
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http://purl.org/ppeo/ppeo.owl#growth_facility</rdfs:isDefinedBy>
+    <owl:Class rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#ManualObservation">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.w3.org/ns/sosa/Observation"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.w3.org/ns/sosa/madeBySensor"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.org/ppeo/PPEO.owl#person"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:isDefinedBy rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl"/>
+        <rdfs:label xml:lang="en">manual observation</rdfs:label>
+        <skos:definition xml:lang="en">An observation in which a person acted as the sensor (visual scoring, ruler measurement).</skos:definition>
     </owl:Class>
     
 
 
-    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Input -->
+    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#ObservationResultDataFile -->
 
-    <owl:Class rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Input">
-        <rdfs:subClassOf rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#DataFile"/>
+    <owl:Class rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#ObservationResultDataFile">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://purl.org/ppeo/PPEO.owl#data_file"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.w3.org/ns/sosa/isResultOf"/>
+                        <owl:someValuesFrom rdf:resource="http://www.w3.org/ns/sosa/Observation"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:isDefinedBy rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl"/>
+        <rdfs:label xml:lang="en">observation result data file</rdfs:label>
+        <skos:definition xml:lang="en">A data file that holds the result of at least one observation.</skos:definition>
     </owl:Class>
     
 
 
-    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Institution -->
+    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#OutputDataFile -->
 
-    <owl:Class rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Institution">
-        <rdfs:subClassOf rdf:nodeID="genid31"/>
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http://purl.org/ppeo/ppeo.owl#institution</rdfs:isDefinedBy>
-    </owl:Class>
-    <owl:Restriction rdf:nodeID="genid31">
-        <owl:onProperty rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasIdentifier"/>
-        <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
-        <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-    </owl:Restriction>
-    <owl:Axiom>
-        <owl:annotatedSource rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Institution"/>
-        <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#subClassOf"/>
-        <owl:annotatedTarget rdf:nodeID="genid31"/>
-        <rdfs:label>Institution ID</rdfs:label>
-    </owl:Axiom>
-    
-
-
-    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Investigation -->
-
-    <owl:Class rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Investigation">
-        <rdfs:subClassOf rdf:nodeID="genid33"/>
-        <rdfs:subClassOf rdf:nodeID="genid35"/>
-        <rdfs:subClassOf rdf:nodeID="genid40"/>
-        <rdfs:subClassOf rdf:nodeID="genid45"/>
-        <rdfs:subClassOf rdf:nodeID="genid47"/>
-        <rdfs:subClassOf rdf:nodeID="genid49"/>
-        <rdfs:subClassOf rdf:nodeID="genid51"/>
-        <rdfs:subClassOf rdf:nodeID="genid53"/>
-        <rdfs:subClassOf rdf:nodeID="genid55"/>
-        <rdfs:subClassOf rdf:nodeID="genid57"/>
-        <rdfs:comment xml:lang="en">Investigations are research programmes with defined aims. They can exist at various scales (for example, they could encompass a grant-funded programme of work, the various components comprising a peer-reviewed publication, or a single experiment).</rdfs:comment>
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http://purl.org/ppeo/ppeo.owl#investigation</rdfs:isDefinedBy>
-        <rdfs:label xml:lang="en">Investigation</rdfs:label>
-    </owl:Class>
-    <owl:Restriction rdf:nodeID="genid33">
-        <owl:onProperty rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasDataFile"/>
-        <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">0</owl:minQualifiedCardinality>
-        <owl:onClass rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#DataFile"/>
-    </owl:Restriction>
-    <owl:Restriction rdf:nodeID="genid35">
-        <owl:onProperty rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasAssociatedPublication"/>
-        <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">0</owl:minQualifiedCardinality>
-        <owl:onDataRange>
-            <rdfs:Datatype>
-                <owl:unionOf rdf:parseType="Collection">
-                    <rdf:Description rdf:about="http://www.w3.org/2001/XMLSchema#anyURI"/>
-                    <rdf:Description rdf:about="http://www.w3.org/2001/XMLSchema#string"/>
-                </owl:unionOf>
-            </rdfs:Datatype>
-        </owl:onDataRange>
-    </owl:Restriction>
-    <owl:Restriction rdf:nodeID="genid40">
-        <owl:onProperty rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasIdentifier"/>
-        <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
-        <owl:onDataRange>
-            <rdfs:Datatype>
-                <owl:unionOf rdf:parseType="Collection">
-                    <rdf:Description rdf:about="http://www.w3.org/2001/XMLSchema#anyURI"/>
-                    <rdf:Description rdf:about="http://www.w3.org/2001/XMLSchema#string"/>
-                </owl:unionOf>
-            </rdfs:Datatype>
-        </owl:onDataRange>
-    </owl:Restriction>
-    <owl:Restriction rdf:nodeID="genid45">
-        <owl:onProperty rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasLicense"/>
-        <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
-        <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-    </owl:Restriction>
-    <owl:Restriction rdf:nodeID="genid47">
-        <owl:onProperty rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasMIAFPEVersion"/>
-        <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
-        <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-    </owl:Restriction>
-    <owl:Restriction rdf:nodeID="genid49">
-        <owl:onProperty rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasName"/>
-        <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
-        <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-    </owl:Restriction>
-    <owl:Restriction rdf:nodeID="genid51">
-        <owl:onProperty rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasVersion"/>
-        <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
-        <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-    </owl:Restriction>
-    <owl:Restriction rdf:nodeID="genid53">
-        <owl:onProperty rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasDescription"/>
-        <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxQualifiedCardinality>
-        <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-    </owl:Restriction>
-    <owl:Restriction rdf:nodeID="genid55">
-        <owl:onProperty rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasPublicReleaseDate"/>
-        <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxQualifiedCardinality>
-        <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
-    </owl:Restriction>
-    <owl:Restriction rdf:nodeID="genid57">
-        <owl:onProperty rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasSubmissionDate"/>
-        <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxQualifiedCardinality>
-        <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
-    </owl:Restriction>
-    <owl:Axiom>
-        <owl:annotatedSource rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Investigation"/>
-        <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#subClassOf"/>
-        <owl:annotatedTarget rdf:nodeID="genid33"/>
-        <rdfs:comment xml:lang="en">File identifier (from DataFile) on Investigation Level, e.g. README Files (In case of more than 1 use semicolon-separated format).</rdfs:comment>
-        <rdfs:label xml:lang="en">Investigation Level File</rdfs:label>
-    </owl:Axiom>
-    <owl:Axiom>
-        <owl:annotatedSource rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Investigation"/>
-        <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#subClassOf"/>
-        <owl:annotatedTarget rdf:nodeID="genid35"/>
-        <rdfs:comment xml:lang="en">An identifier for a literature publication where the investigation is described. Use of DOIs is recommended (In case of more than 1 use semicolon-separated format)..</rdfs:comment>
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http:/purl.org/ppeo/ppeo.owl#hasAssociatedPublication</rdfs:isDefinedBy>
-        <rdfs:label xml:lang="en">Associated Publication</rdfs:label>
-    </owl:Axiom>
-    <owl:Axiom>
-        <owl:annotatedSource rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Investigation"/>
-        <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#subClassOf"/>
-        <owl:annotatedTarget rdf:nodeID="genid40"/>
-        <rdfs:comment xml:lang="en">Identifier comprising the unique name of the institution/database hosting the submission of the investigation data, and the accession number of the investigation in that institution.</rdfs:comment>
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http:/purl.org/ppeo/ppeo.owl#hasIdentifier</rdfs:isDefinedBy>
-        <rdfs:label xml:lang="en">Investigation Unique Identifier</rdfs:label>
-    </owl:Axiom>
-    <owl:Axiom>
-        <owl:annotatedSource rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Investigation"/>
-        <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#subClassOf"/>
-        <owl:annotatedTarget rdf:nodeID="genid45"/>
-        <rdfs:comment xml:lang="en">License for the reuse of the data associated with this investigation. The Creative Commons licenses cover most use cases and are recommended.</rdfs:comment>
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http:/purl.org/ppeo/ppeo.owl#hasLicense</rdfs:isDefinedBy>
-        <rdfs:label xml:lang="en">License</rdfs:label>
-    </owl:Axiom>
-    <owl:Axiom>
-        <owl:annotatedSource rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Investigation"/>
-        <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#subClassOf"/>
-        <owl:annotatedTarget rdf:nodeID="genid47"/>
-        <rdfs:comment xml:lang="en">The version of MIAFPE used. Different MIAFPE Versions are compatible with different MIAPPE Versions.</rdfs:comment>
-        <rdfs:label xml:lang="en">MIAFPE Version</rdfs:label>
-    </owl:Axiom>
-    <owl:Axiom>
-        <owl:annotatedSource rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Investigation"/>
-        <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#subClassOf"/>
-        <owl:annotatedTarget rdf:nodeID="genid49"/>
-        <rdfs:comment xml:lang="en">Human-readable string summarizing the investigation.</rdfs:comment>
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http:/purl.org/ppeo/ppeo.owl#hasName</rdfs:isDefinedBy>
-        <rdfs:label xml:lang="en">Investigation Title</rdfs:label>
-    </owl:Axiom>
-    <owl:Axiom>
-        <owl:annotatedSource rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Investigation"/>
-        <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#subClassOf"/>
-        <owl:annotatedTarget rdf:nodeID="genid51"/>
-        <rdfs:comment xml:lang="en">The version of the Dataset.</rdfs:comment>
-        <rdfs:label xml:lang="en">Dataset Version</rdfs:label>
-    </owl:Axiom>
-    <owl:Axiom>
-        <owl:annotatedSource rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Investigation"/>
-        <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#subClassOf"/>
-        <owl:annotatedTarget rdf:nodeID="genid53"/>
-        <rdfs:comment xml:lang="en">Human-readable text describing the investigation in more detail.</rdfs:comment>
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http:/purl.org/ppeo/ppeo.owl#hasDescription</rdfs:isDefinedBy>
-        <rdfs:label xml:lang="en">Investigation Description</rdfs:label>
-    </owl:Axiom>
-    <owl:Axiom>
-        <owl:annotatedSource rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Investigation"/>
-        <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#subClassOf"/>
-        <owl:annotatedTarget rdf:nodeID="genid55"/>
-        <rdfs:comment xml:lang="en">Date of first public release of the dataset presently being described.</rdfs:comment>
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http:/purl.org/ppeo/ppeo.owl#hasPublicReleaseDate</rdfs:isDefinedBy>
-        <rdfs:label xml:lang="en">Public Release Date</rdfs:label>
-    </owl:Axiom>
-    <owl:Axiom>
-        <owl:annotatedSource rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Investigation"/>
-        <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#subClassOf"/>
-        <owl:annotatedTarget rdf:nodeID="genid57"/>
-        <rdfs:comment xml:lang="en">Date of submission of the dataset presently being described to a host repository.</rdfs:comment>
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http:/purl.org/ppeo/ppeo.owl#hasSubmissionDate</rdfs:isDefinedBy>
-        <rdfs:label xml:lang="en">Submission Date</rdfs:label>
-    </owl:Axiom>
-    
-
-
-    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Location -->
-
-    <owl:Class rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Location">
-        <rdfs:subClassOf rdf:nodeID="genid59"/>
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http://purl.org/ppeo/ppeo.owl#location</rdfs:isDefinedBy>
-    </owl:Class>
-    <owl:Restriction rdf:nodeID="genid59">
-        <owl:onProperty rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasIdentifier"/>
-        <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
-        <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-    </owl:Restriction>
-    <owl:Axiom>
-        <owl:annotatedSource rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Location"/>
-        <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#subClassOf"/>
-        <owl:annotatedTarget rdf:nodeID="genid59"/>
-        <rdfs:comment xml:lang="en">Unique Identifier which help to reference a certain location by a metadata internal ID.</rdfs:comment>
-    </owl:Axiom>
-    
-
-
-    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#MaterialSource -->
-
-    <owl:Class rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#MaterialSource">
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http://purl.org/ppeo/ppeo.owl#material_source</rdfs:isDefinedBy>
+    <owl:Class rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#OutputDataFile">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://purl.org/ppeo/PPEO.owl#data_file"/>
+                    <rdf:Description rdf:about="http://www.w3.org/ns/ssn/Output"/>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:isDefinedBy rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl"/>
+        <rdfs:label xml:lang="en">output data file</rdfs:label>
+        <skos:definition xml:lang="en">A data file that is an output of at least one procedure.</skos:definition>
     </owl:Class>
     
 
 
-    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Method -->
+    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#PhenotypicObservation -->
 
-    <owl:Class rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Method">
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http://purl.org/ppeo/ppeo.owl#method</rdfs:isDefinedBy>
+    <owl:Class rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#PhenotypicObservation">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.w3.org/ns/sosa/Observation"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.w3.org/ns/sosa/hasFeatureOfInterest"/>
+                        <owl:someValuesFrom>
+                            <owl:Class>
+                                <owl:unionOf rdf:parseType="Collection">
+                                    <rdf:Description rdf:about="http://purl.org/ppeo/PPEO.owl#biological_material"/>
+                                    <rdf:Description rdf:about="http://purl.org/ppeo/PPEO.owl#observation_unit"/>
+                                    <rdf:Description rdf:about="http://purl.org/ppeo/PPEO.owl#sample"/>
+                                </owl:unionOf>
+                            </owl:Class>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:isDefinedBy rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl"/>
+        <rdfs:label xml:lang="en">phenotypic observation</rdfs:label>
+        <skos:definition xml:lang="en">An observation whose feature of interest is an observation unit, a sample or a biological material.</skos:definition>
+        <skos:example xml:lang="en">Canopy temperature of plot 12 measured by a thermal camera; plant height of plant 3 measured with a ruler.</skos:example>
     </owl:Class>
     
 
 
-    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#ObservedProperty -->
+    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#SensorEnrichedStudy -->
 
-    <owl:Class rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#ObservedProperty">
-        <owl:equivalentClass rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#ObservedVariable"/>
-        <rdfs:subClassOf rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Property"/>
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http://www.w3.org/ns/sosa/observedProperty</rdfs:isDefinedBy>
+    <owl:Class rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#SensorEnrichedStudy">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://purl.org/ppeo/PPEO.owl#study"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#usesSystem"/>
+                        <owl:someValuesFrom rdf:resource="http://www.w3.org/ns/ssn/System"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">Membership is inferred through the property chain on mxs:usesSystem; curators never assert it.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl"/>
+        <rdfs:label xml:lang="en">sensor-enriched study</rdfs:label>
+        <skos:definition xml:lang="en">A MIAPPE study that contains at least one observation, actuation or sampling made by a system (an instrument, software, or - following SOSA - a person acting as a sensor).</skos:definition>
     </owl:Class>
     
 
 
-    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#ObservedVariable -->
+    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#SensorEquippedGrowthFacility -->
 
-    <owl:Class rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#ObservedVariable">
-        <rdfs:subClassOf rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#ObservedProperty"/>
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http://purl.org/ppeo/ppeo.owl#observed_variable</rdfs:isDefinedBy>
+    <owl:Class rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#SensorEquippedGrowthFacility">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://purl.org/ppeo/PPEO.owl#growth_facility"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.w3.org/ns/sosa/hosts"/>
+                        <owl:someValuesFrom rdf:resource="http://www.w3.org/ns/sosa/Sensor"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/Platform"/>
+        <rdfs:isDefinedBy rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl"/>
+        <rdfs:label xml:lang="en">sensor-equipped growth facility</rdfs:label>
+        <skos:definition xml:lang="en">A growth facility (field, greenhouse, growth chamber) that hosts at least one sensor and therefore acts as a SOSA platform.</skos:definition>
     </owl:Class>
     
 
 
-    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Output -->
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // General axioms
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
 
-    <owl:Class rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Output">
-        <rdfs:subClassOf rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#DataFile"/>
-    </owl:Class>
-    
-
-
-    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Person -->
-
-    <owl:Class rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Person">
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasRole"/>
-                <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">0</owl:minQualifiedCardinality>
-                <owl:onClass rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Role"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasEmailContact"/>
-                <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">0</owl:minQualifiedCardinality>
-                <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:subClassOf rdf:nodeID="genid63"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasName"/>
-                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
-                <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasORCID"/>
-                <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxQualifiedCardinality>
-                <owl:onDataRange>
-                    <rdfs:Datatype>
-                        <owl:unionOf rdf:parseType="Collection">
-                            <rdf:Description rdf:about="http://www.w3.org/2001/XMLSchema#anyURI"/>
-                            <rdf:Description rdf:about="http://www.w3.org/2001/XMLSchema#string"/>
-                        </owl:unionOf>
-                    </rdfs:Datatype>
-                </owl:onDataRange>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:comment xml:lang="en">A human involved in the investigation or specifically any of its studies.</rdfs:comment>
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http://purl.org/ppeo/ppeo.owl#person</rdfs:isDefinedBy>
-        <rdfs:label xml:lang="en">Person</rdfs:label>
-    </owl:Class>
-    <owl:Restriction rdf:nodeID="genid63">
-        <owl:onProperty rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasIdentifier"/>
-        <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
-        <owl:onDataRange>
-            <rdfs:Datatype>
-                <owl:unionOf rdf:parseType="Collection">
-                    <rdf:Description rdf:about="http://www.w3.org/2001/XMLSchema#anyURI"/>
-                    <rdf:Description rdf:about="http://www.w3.org/2001/XMLSchema#string"/>
-                </owl:unionOf>
-            </rdfs:Datatype>
-        </owl:onDataRange>
-    </owl:Restriction>
-    <owl:Axiom>
-        <owl:annotatedSource rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Person"/>
-        <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#subClassOf"/>
-        <owl:annotatedTarget rdf:nodeID="genid63"/>
-        <rdfs:comment xml:lang="en">Unique Identifier which acts as unambiguous link between Instances.</rdfs:comment>
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http://purl.org/ppeo/ppeo.owl#hasIdentifier</rdfs:isDefinedBy>
-        <rdfs:label xml:lang="en">Unique Identifier</rdfs:label>
-    </owl:Axiom>
-    
-
-
-    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Platform -->
-
-    <owl:Class rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Platform"/>
-    
-
-
-    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Procedure -->
-
-    <owl:Class rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Procedure">
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http://www.w3.org/ns/sosa/Procedure</rdfs:isDefinedBy>
-    </owl:Class>
-    
-
-
-    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Property -->
-
-    <owl:Class rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Property">
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http://www.w3.org/ns/ssn/Property</rdfs:isDefinedBy>
-    </owl:Class>
-    
-
-
-    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Role -->
-
-    <owl:Class rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Role">
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasValue"/>
-                <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http://purl.org/ppeo/PPEO.owl#role</rdfs:isDefinedBy>
-    </owl:Class>
-    
-
-
-    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Sample -->
-
-    <owl:Class rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Sample"/>
-    
-
-
-    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Scale -->
-
-    <owl:Class rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Scale"/>
-    
-
-
-    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Sensor -->
-
-    <owl:Class rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Sensor">
-        <rdfs:subClassOf rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#System"/>
-    </owl:Class>
-    
-
-
-    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Study -->
-
-    <owl:Class rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Study">
-        <rdfs:subClassOf rdf:nodeID="genid74"/>
-        <rdfs:subClassOf rdf:nodeID="genid76"/>
-        <rdfs:subClassOf rdf:nodeID="genid78"/>
-        <rdfs:subClassOf rdf:nodeID="genid80"/>
-        <rdfs:subClassOf rdf:nodeID="genid82"/>
-        <rdfs:subClassOf rdf:nodeID="genid84"/>
-        <rdfs:subClassOf rdf:nodeID="genid89"/>
-        <rdfs:subClassOf rdf:nodeID="genid91"/>
-        <rdfs:subClassOf rdf:nodeID="genid93"/>
-        <rdfs:subClassOf rdf:nodeID="genid95"/>
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http://purl.org/ppeo/ppeo.owl#study</rdfs:isDefinedBy>
-    </owl:Class>
-    <owl:Restriction rdf:nodeID="genid74">
-        <owl:onProperty rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasContactInstitution"/>
-        <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:minQualifiedCardinality>
-        <owl:onClass rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Institution"/>
-    </owl:Restriction>
-    <owl:Restriction rdf:nodeID="genid76">
-        <owl:onProperty rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasDataFile"/>
-        <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">0</owl:minQualifiedCardinality>
-        <owl:onClass rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#DataFile"/>
-    </owl:Restriction>
-    <owl:Restriction rdf:nodeID="genid78">
-        <owl:onProperty rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasExperimentalDesign"/>
-        <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:minQualifiedCardinality>
-        <owl:onClass rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#ExperimentalDesign"/>
-    </owl:Restriction>
-    <owl:Restriction rdf:nodeID="genid80">
-        <owl:onProperty rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasLocation"/>
-        <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:minQualifiedCardinality>
-        <owl:onClass rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Location"/>
-    </owl:Restriction>
-    <owl:Restriction rdf:nodeID="genid82">
-        <owl:onProperty rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#partOf"/>
-        <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
-        <owl:onClass rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Investigation"/>
-    </owl:Restriction>
-    <owl:Restriction rdf:nodeID="genid84">
-        <owl:onProperty rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasIdentifier"/>
-        <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
-        <owl:onDataRange>
-            <rdfs:Datatype>
-                <owl:unionOf rdf:parseType="Collection">
-                    <rdf:Description rdf:about="http://www.w3.org/2001/XMLSchema#anyURI"/>
-                    <rdf:Description rdf:about="http://www.w3.org/2001/XMLSchema#string"/>
-                </owl:unionOf>
-            </rdfs:Datatype>
-        </owl:onDataRange>
-    </owl:Restriction>
-    <owl:Restriction rdf:nodeID="genid89">
-        <owl:onProperty rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasName"/>
-        <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
-        <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-    </owl:Restriction>
-    <owl:Restriction rdf:nodeID="genid91">
-        <owl:onProperty rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasStartDateTime"/>
-        <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
-        <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
-    </owl:Restriction>
-    <owl:Restriction rdf:nodeID="genid93">
-        <owl:onProperty rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasDescription"/>
-        <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxQualifiedCardinality>
-        <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-    </owl:Restriction>
-    <owl:Restriction rdf:nodeID="genid95">
-        <owl:onProperty rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#hasEndDateTime"/>
-        <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxQualifiedCardinality>
-        <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
-    </owl:Restriction>
-    <owl:Axiom>
-        <owl:annotatedSource rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Study"/>
-        <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#subClassOf"/>
-        <owl:annotatedTarget rdf:nodeID="genid74"/>
-        <rdfs:comment xml:lang="en">Identifier from Institution Table (In case of more than 1 use semicolon-separated format).</rdfs:comment>
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http:/purl.org/ppeo/ppeo.owl#hasContactInstitution</rdfs:isDefinedBy>
-        <rdfs:label xml:lang="en">Contact Institution</rdfs:label>
-    </owl:Axiom>
-    <owl:Axiom>
-        <owl:annotatedSource rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Study"/>
-        <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#subClassOf"/>
-        <owl:annotatedTarget rdf:nodeID="genid76"/>
-        <rdfs:comment xml:lang="en">Link (identifier) to an Data_File Instance (In case of more than 1 use semicolon-separated format).</rdfs:comment>
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http:/purl.org/ppeo/ppeo.owl#hasDataFile</rdfs:isDefinedBy>
-        <rdfs:label xml:lang="en">Study Level Files</rdfs:label>
-    </owl:Axiom>
-    <owl:Axiom>
-        <owl:annotatedSource rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Study"/>
-        <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#subClassOf"/>
-        <owl:annotatedTarget rdf:nodeID="genid78"/>
-        <rdfs:comment xml:lang="en">Identifier of an Experimental Design Instance (In case of more than 1 use semicolon-separated format).</rdfs:comment>
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http:/purl.org/ppeo/ppeo.owl#hasExperimentalDesign</rdfs:isDefinedBy>
-        <rdfs:label xml:lang="en">Experimental Design</rdfs:label>
-    </owl:Axiom>
-    <owl:Axiom>
-        <owl:annotatedSource rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Study"/>
-        <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#subClassOf"/>
-        <owl:annotatedTarget rdf:nodeID="genid80"/>
-        <rdfs:comment xml:lang="en">Identifier of an Location Object (In case of more than 1 use semicolon-separated format).</rdfs:comment>
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http:/purl.org/ppeo/ppeo.owl#hasLocation</rdfs:isDefinedBy>
-        <rdfs:label xml:lang="en">Location</rdfs:label>
-    </owl:Axiom>
-    <owl:Axiom>
-        <owl:annotatedSource rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Study"/>
-        <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#subClassOf"/>
-        <owl:annotatedTarget rdf:nodeID="genid82"/>
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http://purl.org/ppeo/PPEO.owl#partOf</rdfs:isDefinedBy>
-    </owl:Axiom>
-    <owl:Axiom>
-        <owl:annotatedSource rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Study"/>
-        <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#subClassOf"/>
-        <owl:annotatedTarget rdf:nodeID="genid84"/>
-        <rdfs:comment xml:lang="en">Unique Identifier which acts as unambiguous link between Instances.</rdfs:comment>
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http:/purl.org/ppeo/ppeo.owl#hasIdentifier</rdfs:isDefinedBy>
-        <rdfs:label xml:lang="en">Study Unique Identifier</rdfs:label>
-    </owl:Axiom>
-    <owl:Axiom>
-        <owl:annotatedSource rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Study"/>
-        <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#subClassOf"/>
-        <owl:annotatedTarget rdf:nodeID="genid89"/>
-        <rdfs:comment xml:lang="en">Title of the Study.</rdfs:comment>
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http:/purl.org/ppeo/ppeo.owl#hasName</rdfs:isDefinedBy>
-        <rdfs:label xml:lang="en">Study Title</rdfs:label>
-    </owl:Axiom>
-    <owl:Axiom>
-        <owl:annotatedSource rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Study"/>
-        <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#subClassOf"/>
-        <owl:annotatedTarget rdf:nodeID="genid91"/>
-        <rdfs:comment xml:lang="en">Date and, if relevant, time when the experiment started. Date/Time (ISO 8601, optional time zone)</rdfs:comment>
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http:/purl.org/ppeo/ppeo.owl#hasStartDateTime</rdfs:isDefinedBy>
-        <rdfs:label xml:lang="en">Start Date</rdfs:label>
-    </owl:Axiom>
-    <owl:Axiom>
-        <owl:annotatedSource rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Study"/>
-        <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#subClassOf"/>
-        <owl:annotatedTarget rdf:nodeID="genid93"/>
-        <rdfs:comment xml:lang="en">Human-readable text describing the study in more detail.</rdfs:comment>
-        <rdfs:isDefinedBy>http:/purl.org/ppeo/ppeo.owl#hasDescription</rdfs:isDefinedBy>
-        <rdfs:label xml:lang="en">Study Description</rdfs:label>
-    </owl:Axiom>
-    <owl:Axiom>
-        <owl:annotatedSource rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Study"/>
-        <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#subClassOf"/>
-        <owl:annotatedTarget rdf:nodeID="genid95"/>
-        <rdfs:comment xml:lang="en">Date and, if relevant, time when the experiment ended. Date/Time (ISO 8601, optional time zone)</rdfs:comment>
-        <rdfs:isDefinedBy rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http:/purl.org/ppeo/ppeo.owl#hasEndDateTime</rdfs:isDefinedBy>
-        <rdfs:label xml:lang="en">End Date</rdfs:label>
-    </owl:Axiom>
-    
-
-
-    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#System -->
-
-    <owl:Class rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#System"/>
-    
-
-
-    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#SystemCapability -->
-
-    <owl:Class rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#SystemCapability"/>
-    
-
-
-    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#SystemProperty -->
-
-    <owl:Class rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#SystemProperty">
-        <rdfs:subClassOf rdf:resource="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Property"/>
-    </owl:Class>
-    
-
-
-    <!-- https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Trait -->
-
-    <owl:Class rdf:about="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#Trait"/>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://purl.org/ppeo/PPEO.owl#biological_material"/>
+            <rdf:Description rdf:about="http://purl.org/ppeo/PPEO.owl#country"/>
+            <rdf:Description rdf:about="http://purl.org/ppeo/PPEO.owl#data_file"/>
+            <rdf:Description rdf:about="http://purl.org/ppeo/PPEO.owl#environment"/>
+            <rdf:Description rdf:about="http://purl.org/ppeo/PPEO.owl#environment_parameter"/>
+            <rdf:Description rdf:about="http://purl.org/ppeo/PPEO.owl#event"/>
+            <rdf:Description rdf:about="http://purl.org/ppeo/PPEO.owl#experimental_design"/>
+            <rdf:Description rdf:about="http://purl.org/ppeo/PPEO.owl#factor"/>
+            <rdf:Description rdf:about="http://purl.org/ppeo/PPEO.owl#factor_value"/>
+            <rdf:Description rdf:about="http://purl.org/ppeo/PPEO.owl#growth_facility"/>
+            <rdf:Description rdf:about="http://purl.org/ppeo/PPEO.owl#institution"/>
+            <rdf:Description rdf:about="http://purl.org/ppeo/PPEO.owl#investigation"/>
+            <rdf:Description rdf:about="http://purl.org/ppeo/PPEO.owl#location"/>
+            <rdf:Description rdf:about="http://purl.org/ppeo/PPEO.owl#material_source"/>
+            <rdf:Description rdf:about="http://purl.org/ppeo/PPEO.owl#method"/>
+            <rdf:Description rdf:about="http://purl.org/ppeo/PPEO.owl#observation"/>
+            <rdf:Description rdf:about="http://purl.org/ppeo/PPEO.owl#observation_level_hierarchy"/>
+            <rdf:Description rdf:about="http://purl.org/ppeo/PPEO.owl#observation_unit"/>
+            <rdf:Description rdf:about="http://purl.org/ppeo/PPEO.owl#observed_variable"/>
+            <rdf:Description rdf:about="http://purl.org/ppeo/PPEO.owl#person"/>
+            <rdf:Description rdf:about="http://purl.org/ppeo/PPEO.owl#role"/>
+            <rdf:Description rdf:about="http://purl.org/ppeo/PPEO.owl#sample"/>
+            <rdf:Description rdf:about="http://purl.org/ppeo/PPEO.owl#scale"/>
+            <rdf:Description rdf:about="http://purl.org/ppeo/PPEO.owl#spatial_distribution"/>
+            <rdf:Description rdf:about="http://purl.org/ppeo/PPEO.owl#study"/>
+            <rdf:Description rdf:about="http://purl.org/ppeo/PPEO.owl#trait"/>
+        </owl:members>
+        <rdfs:comment xml:lang="en">PPEO declares no disjointness. Without it, misuse of a property with an rdfs:domain (e.g. ppeo:hasCulturalPractices on an experimental design) silently re-types the subject; with it, the reasoner reports an inconsistency.</rdfs:comment>
+    </rdf:Description>
 </rdf:RDF>
 
 
 
-<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
+<!-- Generated by the OWL API (version 4.5.29) https://github.com/owlcs/owlapi -->
 

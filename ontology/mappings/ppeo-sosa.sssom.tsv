@@ -1,0 +1,71 @@
+#curie_map:
+#  dcat: http://www.w3.org/ns/dcat#
+#  dcterms: http://purl.org/dc/terms/
+#  foaf: http://xmlns.com/foaf/0.1/
+#  geosparql: http://www.opengis.net/ont/geosparql#
+#  mxsmap: https://github.com/gryvity/MIAFPE/tree/master/mappings/ppeo-sosa.sssom.tsv#
+#  orcid: https://orcid.org/
+#  owl: http://www.w3.org/2002/07/owl#
+#  ppeo: http://purl.org/ppeo/PPEO.owl#
+#  ppeosrc: http://purl.org/ppeo/
+#  qudt: http://qudt.org/schema/qudt/
+#  rdfs: http://www.w3.org/2000/01/rdf-schema#
+#  schema: http://schema.org/
+#  semapv: https://w3id.org/semapv/vocab/
+#  skos: http://www.w3.org/2004/02/skos/core#
+#  sosa: http://www.w3.org/ns/sosa/
+#  ssn: http://www.w3.org/ns/ssn/
+#  ssn-system: http://www.w3.org/ns/ssn/systems/
+#  w3cns: http://www.w3.org/ns/
+#  wgs84: http://www.w3.org/2003/01/geo/wgs84_pos#
+#mapping_set_id: https://github.com/gryvity/MIAFPE/tree/master/mappings/ppeo-sosa.sssom.tsv
+#mapping_set_version: 0.1.0
+#mapping_set_title: PPEO (MIAPPE 1.1) to SOSA/SSN alignment for miappexsosa
+#mapping_set_description: Curated correspondences between the Plant Phenotype Experiment Ontology (PPEO, MIAPPE 1.1) and the W3C/OGC SOSA/SSN ontologies (2017 Recommendation), plus selected FAIR web vocabularies. Rows between PPEO and SOSA/SSN with skos:exactMatch, skos:broadMatch or skos:narrowMatch (and no predicate_modifier) are translated into OWL bridge axioms in miappexsosa.owl; all other rows are documentary.
+#license: https://creativecommons.org/licenses/by/4.0/
+#creator_label:
+#  - L. Grygosch
+#subject_source: ppeosrc:PPEO.owl
+#subject_source_version: MIAPPE 1.1 (PPEO as distributed with MIAPPE v1.1)
+#comment: Draft mapping set. Confidence values express curator certainty (0-1), not a computed similarity. All rows require domain-expert review before publication.
+record_id	subject_id	subject_label	subject_type	predicate_id	predicate_modifier	object_id	object_label	object_type	mapping_justification	confidence	object_source	mapping_date	comment
+mxsmap:R001	ppeo:observation	observation	owl class	skos:broadMatch		sosa:Observation	Observation	owl class	semapv:ManualMappingCuration	0.95	w3cns:sosa/	2026-10-26	Both denote the act/record of estimating the value of a property of a subject. PPEO restricts the subject to an observation unit or sample and the property to an observed variable, so PPEO observation is the narrower concept.
+mxsmap:R002	ppeo:sample	sample	owl class	skos:broadMatch		sosa:Sample	Sample	owl class	semapv:ManualMappingCuration	0.95	w3cns:sosa/	2026-10-26	A MIAPPE sample is a physical specimen (e.g. leaf disc) collected from an observation unit; SOSA Sample covers physical specimens as well as spatial and statistical samples.
+mxsmap:R003	ppeo:biological_material	biological material	owl class	skos:broadMatch		sosa:FeatureOfInterest	Feature Of Interest	owl class	semapv:ManualMappingCuration	0.9	w3cns:sosa/	2026-10-26	The organism/accession whose properties are estimated is a feature of interest in the SOSA sense.
+mxsmap:R004	ppeo:observation_unit	observation unit	owl class	skos:broadMatch		sosa:FeatureOfInterest	Feature Of Interest	owl class	semapv:ManualMappingCuration	0.9	w3cns:sosa/	2026-10-26	Plots, plants and pots are the subjects of MIAPPE observations (ppeo:hasObservedSubject), i.e. features of interest.
+mxsmap:R005	ppeo:observed_variable	observed variable	owl class	skos:broadMatch		sosa:ObservableProperty	Observable Property	owl class	semapv:ManualMappingCuration	0.8	w3cns:sosa/	2026-10-26	A MIAPPE/Crop Ontology variable is trait + method + scale, i.e. a fully specified observable property; narrower than sosa:ObservableProperty. The template note 'equivalent to ObservedProperty' was weakened to broadMatch because SOSA separates the procedure from the property.
+mxsmap:R006	ppeo:trait	trait	owl class	skos:broadMatch		sosa:ObservableProperty	Observable Property	owl class	semapv:ManualMappingCuration	0.85	w3cns:sosa/	2026-10-26	A plant or environmental trait (e.g. plant height) is an observable quality of a feature of interest.
+mxsmap:R007	ppeo:method	method	owl class	skos:broadMatch		sosa:Procedure	Procedure	owl class	semapv:ManualMappingCuration	0.9	w3cns:sosa/	2026-10-26	A measurement method is a reusable procedure specifying how an observation is made.
+mxsmap:R008	ppeo:observation_unit	observation unit	owl class	skos:relatedMatch		sosa:Sample	Sample	owl class	semapv:ManualMappingCuration	0.5	w3cns:sosa/	2026-10-26	A plot or plant can be read as a sample representative of a biological material (genotype). Not translated: ppeo:hasBiologicalMaterial is also used from ppeo:study, so it cannot be a sub-property of sosa:isSampleOf.
+mxsmap:R009	ppeo:event	event	owl class	skos:relatedMatch		sosa:Actuation	Actuation	owl class	semapv:ManualMappingCuration	0.6	w3cns:sosa/	2026-10-26	Only deliberate, device-driven events (e.g. automated irrigation) are actuations; inadvertent events (hail) are not. Expressed in OWL as the defined class mxs:ActuationEvent.
+mxsmap:R010	ppeo:data_file	data file	owl class	skos:relatedMatch		ssn:Input	Input	owl class	semapv:ManualMappingCuration	0.6	w3cns:ssn/	2026-10-26	A data file is an input only relative to a procedure. Expressed as the defined class mxs:InputDataFile.
+mxsmap:R011	ppeo:data_file	data file	owl class	skos:relatedMatch		ssn:Output	Output	owl class	semapv:ManualMappingCuration	0.6	w3cns:ssn/	2026-10-26	A data file is an output only relative to a procedure. Expressed as the defined class mxs:OutputDataFile; a file that is both is an mxs:IntermediateDataFile.
+mxsmap:R012	ppeo:data_file	data file	owl class	skos:exactMatch	Not	sosa:Result	Result	owl class	semapv:ManualMappingCuration	0.8	w3cns:sosa/	2026-10-26	Negative mapping: a data file is a container that may hold many results; it is linked to observations with mxs:hasResultDataFile instead.
+mxsmap:R013	ppeo:growth_facility	growth facility	owl class	skos:relatedMatch		sosa:Platform	Platform	owl class	semapv:ManualMappingCuration	0.5	w3cns:sosa/	2026-10-26	A greenhouse or field station that hosts sensors acts as a platform. Expressed as mxs:SensorEquippedGrowthFacility.
+mxsmap:R014	ppeo:person	person	owl class	skos:relatedMatch		sosa:Sensor	Sensor	owl class	semapv:ManualMappingCuration	0.5	w3cns:sosa/	2026-10-26	SOSA allows humans to act as sensors (manual scoring). Expressed as mxs:ManualObservation.
+mxsmap:R015	ppeo:environment_parameter	environment parameter	owl class	skos:exactMatch	Not	ssn-system:Condition	Condition	owl class	semapv:ManualMappingCuration	0.9	w3cns:ssn/systems/	2026-10-26	Negative mapping (false friend): ssn-system:Condition describes environmental ranges under which a system operates; a PPEO environment parameter describes the growth conditions of the plants.
+mxsmap:R016	ppeo:environment_parameter	environment parameter	owl class	skos:relatedMatch		sosa:ObservableProperty	Observable Property	owl class	semapv:ManualMappingCuration	0.6	w3cns:sosa/	2026-10-26	The parameter name corresponds to an observable property of the growth environment; its value may be backed by sensor observations (mxs:isMonitoredBy).
+mxsmap:R017	ppeo:factor	factor	owl class	skos:relatedMatch		sosa:ActuatableProperty	Actuatable Property	owl class	semapv:ManualMappingCuration	0.4	w3cns:sosa/	2026-10-26	Treatments such as watering regime are properties manipulated deliberately, often via actuators.
+mxsmap:R018	ppeo:study	study	owl class	skos:relatedMatch		ssn:Deployment	Deployment	owl class	semapv:ManualMappingCuration	0.4	w3cns:ssn/	2026-10-26	A study may involve deployments of sensing systems (mxs:involvesDeployment) but is not itself a deployment.
+mxsmap:R019	ppeo:hasObservedSubject	has observed subject	owl object property	skos:broadMatch		sosa:hasFeatureOfInterest	has feature of interest	owl object property	semapv:ManualMappingCuration	0.95	w3cns:sosa/	2026-10-26	Relates an observation to the entity whose property was estimated.
+mxsmap:R020	ppeo:isSubjectOfObservation	is subject of observation	owl object property	skos:broadMatch		sosa:isFeatureOfInterestOf	is feature of interest of	owl object property	semapv:ManualMappingCuration	0.95	w3cns:sosa/	2026-10-26	Inverse of the previous row (entailed, stated for completeness).
+mxsmap:R021	ppeo:hasVariable	has variable	owl object property	skos:broadMatch		sosa:observedProperty	observed property	owl object property	semapv:ManualMappingCuration	0.9	w3cns:sosa/	2026-10-26	Relates an observation to what was observed.
+mxsmap:R022	ppeo:derivesFrom	derives from	owl object property	skos:broadMatch		sosa:isSampleOf	is sample of	owl object property	semapv:ManualMappingCuration	0.9	w3cns:sosa/	2026-10-26	Relates a sample to the observation unit it represents. Both properties are single-valued (PPEO: exactly 1; SSN: functional), so the bridge is consistent.
+mxsmap:R023	ppeo:hasMethod	has method	owl object property	skos:relatedMatch		sosa:usedProcedure	used procedure	owl object property	semapv:ManualMappingCuration	0.5	w3cns:sosa/	2026-10-26	Different subjects (variable vs observation). Composed in OWL through the property chain sosa:observedProperty o ppeo:hasMethod -> mxs:usedMethod (sub-property of sosa:usedProcedure).
+mxsmap:R024	ppeo:hasValue	has value	owl data property	skos:relatedMatch		sosa:hasSimpleResult	has simple result	owl data property	semapv:ManualMappingCuration	0.7	w3cns:sosa/	2026-10-26	On observations the value is the simple result, but ppeo:hasValue is also used for factor values, environment parameters and spatial distributions, so it is not made a sub-property.
+mxsmap:R025	ppeo:hasDateTime	has date time	owl data property	skos:relatedMatch		sosa:resultTime	result time	owl data property	semapv:ManualMappingCuration	0.5	w3cns:sosa/	2026-10-26	ppeo:hasDateTime is the generic parent of start, end and collection dates; only some of these are result times.
+mxsmap:R026	ppeo:hasCollectionDate	has collection date	owl data property	skos:relatedMatch		sosa:resultTime	result time	owl data property	semapv:ManualMappingCuration	0.6	w3cns:sosa/	2026-10-26	The collection date of a sample equals the resultTime of the Sampling that produced it (different subject).
+mxsmap:R027	ppeo:hasName	has name	owl data property	skos:closeMatch		schema:name	name	rdf property	semapv:ManualMappingCuration	0.8		2026-10-26	Human-readable name or title.
+mxsmap:R028	ppeo:hasDescription	has description	owl data property	skos:closeMatch		dcterms:description	Description	rdf property	semapv:ManualMappingCuration	0.9		2026-10-26	Free-text description.
+mxsmap:R029	ppeo:hasIdentifier	has identifier	owl data property	skos:closeMatch		dcterms:identifier	Identifier	rdf property	semapv:ManualMappingCuration	0.9		2026-10-26	Unambiguous identifier of the resource.
+mxsmap:R030	ppeo:hasLicense	has license	owl data property	skos:closeMatch		dcterms:license	License	rdf property	semapv:ManualMappingCuration	0.85		2026-10-26	PPEO stores the licence as a string; dcterms:license expects a resource (licence IRI).
+mxsmap:R031	ppeo:data_file	data file	owl class	skos:closeMatch		dcat:Distribution	Distribution	rdfs class	semapv:ManualMappingCuration	0.75		2026-10-26	A specific representation of (part of) a dataset available as a file or stream.
+mxsmap:R032	ppeo:hasDigitalLocation	has digital location	owl data property	skos:closeMatch		dcat:accessURL	access URL	rdf property	semapv:ManualMappingCuration	0.7		2026-10-26	Link to the file or data stream; dcat:accessURL expects an IRI.
+mxsmap:R033	ppeo:person	person	owl class	skos:closeMatch		foaf:Person	Person	rdfs class	semapv:ManualMappingCuration	0.9		2026-10-26	A natural person.
+mxsmap:R034	ppeo:institution	institution	owl class	skos:closeMatch		foaf:Organization	Organization	rdfs class	semapv:ManualMappingCuration	0.85		2026-10-26	Academic or industrial organisation.
+mxsmap:R035	ppeo:hasEmailContact	has email contact	owl data property	skos:closeMatch		schema:email	email	rdf property	semapv:ManualMappingCuration	0.85		2026-10-26	E-mail address as a literal.
+mxsmap:R036	ppeo:location	location	owl class	skos:closeMatch		geosparql:Feature	Feature	owl class	semapv:ManualMappingCuration	0.7		2026-10-26	A spatial thing with a location; GeoSPARQL geometries can carry the coordinates.
+mxsmap:R037	ppeo:hasLatitude	has latitude	owl data property	skos:closeMatch		wgs84:lat	latitude	rdf property	semapv:ManualMappingCuration	0.9		2026-10-26	WGS84 decimal degrees.
+mxsmap:R038	ppeo:hasLongitude	has longitude	owl data property	skos:closeMatch		wgs84:long	longitude	rdf property	semapv:ManualMappingCuration	0.9		2026-10-26	WGS84 decimal degrees.
+mxsmap:R039	ppeo:hasAltitude	has altitude	owl data property	skos:closeMatch		wgs84:alt	altitude	rdf property	semapv:ManualMappingCuration	0.85		2026-10-26	Metres above the WGS84 reference ellipsoid (MIAPPE: metres).
+mxsmap:R040	ppeo:scale	scale	owl class	skos:relatedMatch		qudt:Unit	Unit	owl class	semapv:ManualMappingCuration	0.5		2026-10-26	Numeric scales correspond to units of measure; nominal and ordinal scales have no QUDT counterpart.

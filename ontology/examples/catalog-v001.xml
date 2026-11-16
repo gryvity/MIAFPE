@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Lets Protege/ROBOT open the example data offline. -->
+<catalog prefer="public" xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
+    <uri name="https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl" uri="../ontology/miappexsosa.owl"/>
+    <uri name="http://purl.org/ppeo/PPEO.owl" uri="../ontology/imports/PPEO.owl"/>
+    <uri name="http://www.w3.org/ns/sosa/" uri="../ontology/imports/sosa.ttl"/>
+    <uri name="http://www.w3.org/ns/ssn/" uri="../ontology/imports/ssn.ttl"/>
+    <uri name="http://www.w3.org/ns/ssn/systems/" uri="../ontology/imports/ssn-system.ttl"/>
+</catalog>

@@ -1,0 +1,165 @@
+@prefix ex:    <https://example.org/miafpe-demo/> .
+@prefix mxs:   <https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#> .
+@prefix ppeo:  <http://purl.org/ppeo/PPEO.owl#> .
+@prefix sosa:  <http://www.w3.org/ns/sosa/> .
+@prefix ssn:   <http://www.w3.org/ns/ssn/> .
+@prefix ssn-system: <http://www.w3.org/ns/ssn/systems/> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+# Fictitious example: a winter-wheat field trial with manual and sensor-based phenotyping.
+# Only facts a curator would enter are asserted; everything marked "inferred" in the
+# report is derived by the reasoner from miappexsosa.
+
+<https://example.org/miafpe-demo/> a owl:Ontology ;
+    owl:imports <https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl> ;
+    rdfs:comment "Fictitious example data for miappexsosa." .
+
+# ---------------- MIAPPE core ----------------
+ex:inv1 a ppeo:investigation ;
+    ppeo:hasIdentifier "INV-0001" ; ppeo:hasName "Example: drought response of winter wheat" ;
+    ppeo:hasMIAPPEVersion "1.1" ; mxs:hasMIAFPEVersion "0.1.0" ; mxs:hasVersion "1.0" ;
+    ppeo:hasLicense "CC BY 4.0" ;
+    ppeo:hasPart ex:study1 .
+
+ex:study1 a ppeo:study ;
+    ppeo:hasIdentifier "STU-0001" ; ppeo:hasName "Rain-out shelter trial 2026" ;
+    ppeo:hasStartDateTime "2026-03-15T00:00:00Z"^^xsd:dateTime ;
+    ppeo:hasEndDateTime "2026-07-31T00:00:00Z"^^xsd:dateTime ;
+    ppeo:partOf ex:inv1 ;
+    ppeo:hasContactInstitution ex:inst1 ;
+    ppeo:hasLocation ex:site1 ;
+    ppeo:hasGrowthFacility ex:field1 ;
+    ppeo:hasExperimentalDesign ex:design1 ;
+    ppeo:hasObservationUnitDescription "Plots of 1.5 m x 6 m" ;
+    ppeo:hasBiologicalMaterial ex:bm1 ;
+    ppeo:hasEnvironment ex:env1 ;
+    ppeo:hasPart ex:plot12 , ex:var_height , ex:var_ctemp , ex:obs_height , ex:obs_ctemp , ex:obs_airtemp ;
+    mxs:involvesDeployment ex:deploy1 .
+
+ex:inst1 a ppeo:institution ;
+    ppeo:hasIdentifier "INST-01" ; ppeo:hasName "Example Plant Research Institute" ;
+    mxs:hasRORID "https://ror.org/0exampl12"^^xsd:anyURI ;
+    ppeo:hasLocation ex:inst1_address .
+ex:inst1_address a ppeo:location ; ppeo:hasName "Institute campus" ; ppeo:hasAddress "1 Example Street" ; ppeo:hasCountry ex:DE .
+ex:DE a ppeo:country ; ppeo:hasName "Germany" ; ppeo:hasCountryCode "DE" .
+
+ex:person1 a ppeo:person ;
+    ppeo:hasIdentifier "P-01" ; ppeo:hasName "A. Example" ;
+    mxs:hasORCID "https://orcid.org/0000-0002-1825-0097"^^xsd:anyURI ;
+    ppeo:hasAffiliation ex:inst1 .
+
+ex:site1 a ppeo:location ;
+    ppeo:hasIdentifier "LOC-01" ; ppeo:hasName "Example field site" ; ppeo:hasCountry ex:DE ;
+    ppeo:hasLatitude "50.9000"^^xsd:float ; ppeo:hasLongitude "6.4000"^^xsd:float .
+
+ex:field1 a ppeo:growth_facility ;
+    ppeo:hasDescription "Field with mobile rain-out shelter" ; ppeo:hasType "http://purl.obolibrary.org/obo/CO_715_0000162" ;
+    sosa:hosts ex:weather_sensor .
+
+ex:design1 a ppeo:experimental_design ;
+    ppeo:hasIdentifier "DES-01" ; ppeo:hasDescription "Randomised complete block, 2 treatments x 4 blocks" .
+
+ex:bm1 a ppeo:biological_material ;
+    ppeo:hasIdentifier "BM-01" ; ppeo:hasMaterialIdentifier "EXAMPLE:ACC-001" ;
+    ppeo:hasTaxonIdentifier "http://purl.obolibrary.org/obo/NCBITaxon_4565" ;
+    ppeo:hasGenus "Triticum" ; ppeo:hasSpecies "aestivum" .
+
+ex:plot12 a ppeo:observation_unit ;
+    ppeo:hasIdentifier "PLOT-12" ; ppeo:hasInternalIdentifier "PLOT-12" ;
+    ppeo:hasBiologicalMaterial ex:bm1 ; ppeo:partOf ex:study1 .
+
+ex:leaf_s1 a ppeo:sample ;
+    ppeo:hasIdentifier "S-001" ; ppeo:hasInternalIdentifier "S-001" ;
+    ppeo:derivesFrom ex:plot12 ;
+    ppeo:hasCollectionDate "2026-06-02T10:00:00Z"^^xsd:dateTime ;
+    ppeo:hasPlantAnatomicalEntity "http://purl.obolibrary.org/obo/PO_0025034" .
+
+# ---------------- variables (Crop Ontology style: trait + method + scale) ----------------
+ex:var_height a ppeo:observed_variable ;
+    ppeo:hasIdentifier "VAR-PH" ; ppeo:hasInternalIdentifier "VAR-PH" ; ppeo:hasName "Plant height, ruler, cm" ;
+    ppeo:hasTrait ex:trait_height ; ppeo:hasMethod ex:method_ruler ; ppeo:hasScale ex:scale_cm ; ppeo:partOf ex:study1 .
+ex:trait_height a ppeo:trait ; ppeo:hasName "Plant height" .
+ex:method_ruler a ppeo:method ; ppeo:hasName "Ruler from soil to tip of the ear" .
+ex:scale_cm a ppeo:scale ; ppeo:hasName "cm" .
+
+ex:var_ctemp a ppeo:observed_variable ;
+    ppeo:hasIdentifier "VAR-CT" ; ppeo:hasInternalIdentifier "VAR-CT" ; ppeo:hasName "Canopy temperature, thermal imaging, degC" ;
+    ppeo:hasTrait ex:trait_ctemp ; ppeo:hasMethod ex:method_thermal ; ppeo:hasScale ex:scale_degC ; ppeo:partOf ex:study1 .
+ex:trait_ctemp a ppeo:trait ; ppeo:hasName "Canopy temperature" .
+ex:method_thermal a ppeo:method ; ppeo:hasName "Plot mean of thermal orthomosaic" ;
+    ssn:hasInput ex:file_raw_thermal ; ssn:hasOutput ex:file_ctemp_csv .
+ex:scale_degC a ppeo:scale ; ppeo:hasName "degree Celsius" .
+
+# ---------------- observations ----------------
+# 1) Manual MIAPPE observation; the person acts as the sensor.
+ex:obs_height a ppeo:observation ;
+    ppeo:hasIdentifier "OBS-PH-0001" ;
+    ppeo:hasObservedSubject ex:plot12 ; ppeo:hasVariable ex:var_height ;
+    ppeo:hasValue "87.5"^^xsd:float ;
+    sosa:madeBySensor ex:person1 ;
+    sosa:resultTime "2026-06-02T09:30:00Z"^^xsd:dateTime ;
+    ppeo:partOf ex:study1 .
+
+# 2) Sensor observation of the same plot (UAV thermal camera).
+ex:obs_ctemp a sosa:Observation ;
+    ppeo:hasIdentifier "OBS-CT-0001" ;
+    sosa:hasFeatureOfInterest ex:plot12 ; sosa:observedProperty ex:var_ctemp ;
+    sosa:madeBySensor ex:thermal_cam ;
+    sosa:resultTime "2026-06-02T12:00:00Z"^^xsd:dateTime ;
+    sosa:hasSimpleResult "27.4"^^xsd:float ;
+    mxs:hasResultDataFile ex:file_raw_thermal ;
+    ppeo:partOf ex:study1 .
+
+# 3) Environmental observation (weather station in the field).
+ex:obs_airtemp a sosa:Observation ;
+    ppeo:hasIdentifier "OBS-AT-0001" ;
+    sosa:hasFeatureOfInterest ex:field1 ; sosa:observedProperty ex:air_temperature ;
+    sosa:madeBySensor ex:weather_sensor ;
+    sosa:resultTime "2026-06-02T12:00:00Z"^^xsd:dateTime ;
+    sosa:hasSimpleResult "24.1"^^xsd:float ;
+    ppeo:partOf ex:study1 .
+ex:air_temperature a sosa:ObservableProperty ; rdfs:label "air temperature" .
+
+ex:env1 a ppeo:environment ; ppeo:hasEnvironmentParameter ex:envpar_airtemp .
+ex:envpar_airtemp a ppeo:environment_parameter ;
+    ppeo:hasName "air temperature (seasonal mean)" ; ppeo:hasValue "16.8 degC" ;
+    mxs:isMonitoredBy ex:obs_airtemp .
+
+# ---------------- systems, platforms, deployment ----------------
+ex:uav1 a sosa:Platform ;
+    ppeo:hasIdentifier "PF-UAV-01" ; ppeo:hasName "Example quadcopter" ; mxs:hasModel "Model X" ;
+    sosa:hosts ex:thermal_cam .
+ex:thermal_cam a sosa:Sensor ;
+    ppeo:hasIdentifier "SEN-TC-01" ; ppeo:hasName "Thermal camera" ; ppeo:hasDescription "Uncooled LWIR camera" ;
+    ppeo:hasType "thermal camera" ; mxs:hasModel "TC-640" ; mxs:hasVersion "fw 2.3" ;
+    ssn:implements ex:proc_thermal_acq ;
+    ssn-system:hasSystemCapability ex:tc_capability .
+ex:tc_capability a ssn-system:SystemCapability ; ssn-system:hasSystemProperty ex:tc_accuracy .
+ex:tc_accuracy a ssn-system:Accuracy ; rdfs:comment "+/- 2 K" .
+ex:proc_thermal_acq a sosa:Procedure ; rdfs:label "Thermal image acquisition at 40 m altitude" ;
+    ssn:hasOutput ex:file_raw_thermal .
+ex:weather_sensor a sosa:Sensor ;
+    ppeo:hasIdentifier "SEN-WS-01" ; ppeo:hasName "Air temperature probe" ; ppeo:hasDescription "Shielded PT100 at 2 m" .
+ex:deploy1 a ssn:Deployment ; ssn:deployedSystem ex:thermal_cam ; ssn:deployedOnPlatform ex:uav1 .
+
+ex:irrigation1 a ppeo:event , sosa:Actuation ;
+    ppeo:hasType "irrigation" ; ppeo:hasDateTime "2026-05-10T06:00:00Z"^^xsd:dateTime ;
+    sosa:madeByActuator ex:valve1 ; sosa:hasFeatureOfInterest ex:plot12 .
+ex:valve1 a sosa:Actuator ; ppeo:hasIdentifier "ACT-V-02" ; ppeo:hasName "Drip line valve, block 2" ; ppeo:hasDescription "Solenoid valve controlled by soil-moisture threshold" .
+
+# ---------------- data files and processing chain ----------------
+ex:file_raw_thermal a ppeo:data_file ;
+    ppeo:hasIdentifier "DF-01" ; ppeo:hasDescription "Raw thermal orthomosaic (GeoTIFF)" ;
+    ppeo:hasDigitalLocation "https://example.org/data/thermal_2026-06-02.tif"^^xsd:anyURI ; ppeo:hasVersion "1" .
+ex:file_ctemp_csv a ppeo:data_file ;
+    ppeo:hasIdentifier "DF-02" ; ppeo:hasDescription "Plot-level canopy temperature (CSV)" ;
+    ppeo:hasDigitalLocation "https://example.org/data/ctemp_plots.csv"^^xsd:anyURI ; ppeo:hasVersion "1" .
+ex:file_stats a ppeo:data_file ;
+    ppeo:hasIdentifier "DF-03" ; ppeo:hasDescription "Mixed-model BLUEs per genotype" ;
+    ppeo:hasDigitalLocation "https://example.org/data/blues.csv"^^xsd:anyURI ; ppeo:hasVersion "1" .
+ex:proc_stats a sosa:Procedure ; rdfs:label "Mixed-model analysis" ;
+    ssn:hasInput ex:file_ctemp_csv ; ssn:hasOutput ex:file_stats .
+
+ex:inv1 mxs:hasDataFile ex:file_stats .

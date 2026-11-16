@@ -1,0 +1,201 @@
+entity	template_field	template_cardinality	template_ontology_name	template_base_iri	spreadsheet_formula_iri	recommended_iri_or_path	issues
+Investigation	(class)	Exactly(1)	Investigation	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#investigation	ppeo:investigation	Base IRI case: PPEO namespace is http://purl.org/ppeo/PPEO.owl# (upper-case file name).
+Investigation	Investigation Unique Identifier	Exactly(1)	hasIdentifier	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasIdentifier	ppeo:hasIdentifier	Base IRI case (PPEO.owl).
+Investigation	Investigation Title	Exactly(1)	hasName	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasName	ppeo:hasName	Base IRI case (PPEO.owl).
+Investigation	Investigation Description	Max(1)	hasDescription	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasDescription	ppeo:hasDescription	Base IRI case (PPEO.owl).
+Investigation	Submission Date	Max(1)	hasSubmissionDate	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasSubmissionDate	ppeo:hasSubmissionDate	Base IRI case (PPEO.owl).
+Investigation	Public Release Date	Max(1)	hasPublicReleaseDate	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasPublicReleaseDate	ppeo:hasPublicReleaseDate	Base IRI case (PPEO.owl).
+Investigation	License	Max(1)	hasLicense	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasLicense	ppeo:hasLicense	Base IRI case (PPEO.owl).
+Investigation	Dataset Version	Exactly(1)	hasVersion	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasVersion	mxs:hasVersion	TEMPLATE DOMAIN CONFLICT: ppeo:hasVersion has rdfs:domain ppeo:data_file; a reasoner would re-type this ppeo:investigation as ppeo:data_file. dcterms:hasVersion relates a resource to another resource, not to a version string; ppeo:hasVersion has domain data_file. Base IRI case (PPEO.owl).
+Investigation	MIAFPE Version	Exactly(1)	hasMIAFPEVersion			mxs:hasMIAFPEVersion	New term.
+Investigation	Associated Publication	some	hasAssociatedPublication	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasAssociatedPublication	ppeo:hasAssociatedPublication	Base IRI case (PPEO.owl).
+Investigation	Investigation Level Files	Min(0)	hasDataFile	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasDataFile	mxs:hasDataFile	TEMPLATE DOMAIN CONFLICT: ppeo:hasDataFile has rdfs:domain ppeo:study; a reasoner would re-type this ppeo:investigation as ppeo:study. ppeo:hasDataFile has domain ppeo:study. Base IRI case (PPEO.owl).
+Study	(class)	Min(1)	Study	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#study	ppeo:study	Base IRI case: PPEO namespace is http://purl.org/ppeo/PPEO.owl# (upper-case file name).
+Study	Study Unique Identifier	Exactly(1)	hasIdentifier	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasIdentifier	ppeo:hasIdentifier	Base IRI case (PPEO.owl).
+Study	Study Title	Exactly(1)	hasName	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasName	ppeo:hasName	Base IRI case (PPEO.owl).
+Study	Study Description	Max(1)	hasDescription	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasDescription	ppeo:hasDescription	Base IRI case (PPEO.owl).
+Study	Start Date	Exactly(1)	hasStartDateTime	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasStartDateTime	ppeo:hasStartDateTime	Base IRI case (PPEO.owl).
+Study	End Date	Max(1)	hasEndDateTime	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasEndDateTime	ppeo:hasEndDateTime	Base IRI case (PPEO.owl).
+Study	Contact Institution	Min(1)	hasContactInstitution	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasContactInstitution	ppeo:hasContactInstitution	Base IRI case (PPEO.owl).
+Study	Location	Min(1)	hasLocation	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasLocation	ppeo:hasLocation	Base IRI case (PPEO.owl).
+Study	Experimental Design	Exactly(1)	hasExperimentalDesign	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasExperimentalDesign	ppeo:hasExperimentalDesign	Base IRI case (PPEO.owl).
+Study	Study Level Files	Min(0)	hasDataFile	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasDataFile	ppeo:hasDataFile	Base IRI case (PPEO.owl).
+Location	(class)		Location	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#location	ppeo:location	Base IRI case: PPEO namespace is http://purl.org/ppeo/PPEO.owl# (upper-case file name).
+Location	Location Unique Identifier	Exactly(1)	hasIdentifier	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasIdentifier	ppeo:hasIdentifier	Base IRI case (PPEO.owl).
+Location	Experimental Site Name	Exactly(1)	hasName	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasName	ppeo:hasName	Base IRI case (PPEO.owl).
+Location	Country	Min(1)	hasName	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasName	ppeo:hasCountry / ppeo:hasName	Path via ppeo:country. Base IRI case (PPEO.owl).
+Location	Country Code	Min(1)	hasCountryCode	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasCountryCode	ppeo:hasCountry / ppeo:hasCountryCode	TEMPLATE DOMAIN CONFLICT: ppeo:hasCountryCode has rdfs:domain ppeo:country; a reasoner would re-type this ppeo:location as ppeo:country. ppeo:hasCountryCode has domain ppeo:country; state it on the country, not the location. Base IRI case (PPEO.owl).
+Location	Latitude	Max(1)	hasLatitude	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasLatitude	ppeo:hasLatitude	Base IRI case (PPEO.owl).
+Location	Longitude	Max(1)	hasLongitude	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasLongitude	ppeo:hasLongitude	Base IRI case (PPEO.owl).
+Location	Altitude	Max(1)	hasAltitude	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasAltitude	ppeo:hasAltitude	Unit is metres, not degrees (template range says 'Degrees'). Base IRI case (PPEO.owl).
+Location	Growth Facility Description	Exactly(1)	hasDescription	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasDescription	ppeo:study / ppeo:hasGrowthFacility / ppeo:hasDescription	Growth facility is its own class attached to the study, not to the location. Base IRI case (PPEO.owl).
+Location	Growth Facility Type	Exactly(1)	hasGrowthFacilityType	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasGrowthFacilityType	ppeo:study / ppeo:hasGrowthFacility / ppeo:hasType	hasGrowthFacilityType does not exist in PPEO; use ppeo:hasType on ppeo:growth_facility. Base IRI case (PPEO.owl).
+Location	Growth Facility External Identifier	Max(1)	hasExternalIdentifier	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasExternalIdentifier	ppeo:study / ppeo:hasGrowthFacility / ppeo:hasExternalIdentifier	Base IRI case (PPEO.owl).
+Location	Spatial Reference Files	Min(0)	hasDataFile	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasDataFile	mxs:hasDataFile	TEMPLATE DOMAIN CONFLICT: ppeo:hasDataFile has rdfs:domain ppeo:study; a reasoner would re-type this ppeo:location as ppeo:study. ppeo:hasDataFile has domain ppeo:study. Base IRI case (PPEO.owl).
+Institution	(class)		Institution	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#institution	ppeo:institution	Base IRI case: PPEO namespace is http://purl.org/ppeo/PPEO.owl# (upper-case file name).
+Institution	Unique Identifier	Exactly(1)	hasIdentifier	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasIdentifier	ppeo:hasIdentifier	Base IRI case (PPEO.owl).
+Institution	Institution Name	Exactly(1)	hasName	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasName	ppeo:hasName	Base IRI case (PPEO.owl).
+Institution	Institutions Address	Exactly(1)	hasAddress	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasAddress	ppeo:hasLocation / ppeo:hasAddress	TEMPLATE DOMAIN CONFLICT: ppeo:hasAddress has rdfs:domain ppeo:location; a reasoner would re-type this ppeo:institution as ppeo:location. ppeo:hasAddress has domain ppeo:location. Base IRI case (PPEO.owl).
+Institution	Country	Exactly(1)	hasName	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasName	ppeo:hasLocation / ppeo:hasCountry / ppeo:hasName	Base IRI case (PPEO.owl).
+Institution	Country Code	Exactly(1)	hasCountryCode	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasCountryCode	ppeo:hasLocation / ppeo:hasCountry / ppeo:hasCountryCode	TEMPLATE DOMAIN CONFLICT: ppeo:hasCountryCode has rdfs:domain ppeo:country; a reasoner would re-type this ppeo:institution as ppeo:country. ppeo:hasCountryCode has domain ppeo:country. Base IRI case (PPEO.owl).
+Institution	Institution Abbreviation	Max(1)	hasInstituteCode	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasInstituteCode	ppeo:hasInstituteCode	Base IRI case (PPEO.owl).
+Institution	ROR Identifier	Max(1)	hasRORID			mxs:hasRORID	New term.
+Institution	GRID Identifier	Max(1)	hasGRIDID			mxs:hasGRIDID	New term; GRID is legacy, prefer ROR.
+Institution	ISNI Identifier	Max(1)	hasINSIID			mxs:hasISNI	Template name 'hasINSIID' is a typo for ISNI.
+Institution	Crossref ID	Max(1)	hasCrossrefID			mxs:hasCrossrefFunderID	New term.
+Institution	WikiData Identifier	Max(1)	hasWikiID			mxs:hasWikidataID	New term.
+Institution	Other External Identifier	Max(1)	hasExternalIdentifier	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasExternalIdentifier	ppeo:hasExternalIdentifier	Base IRI case (PPEO.owl).
+Experimental Design	(class)		ExperimentalDesign	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#experimentaldesign	ppeo:experimental_design	Base IRI case: PPEO namespace is http://purl.org/ppeo/PPEO.owl# (upper-case file name). The formula CONCAT(base, LOWER(name)) yields http://purl.org/ppeo/ppeo.owl#experimentaldesign, which is not the class IRI ppeo:experimental_design (local names are case-sensitive; PPEO uses snake_case, SOSA/SSN use CamelCase).
+Experimental Design	Experimental Design ID	Exactly(1)	hasIdentifier	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasIdentifier	ppeo:hasIdentifier	Base IRI case (PPEO.owl).
+Experimental Design	Experimental Design Description	Exactly(1)	hasDescription	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasDescription	ppeo:hasDescription	Base IRI case (PPEO.owl).
+Experimental Design	Experimental Design Map	Min(0)	hasDataFile	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasDataFile	ppeo:study / ppeo:hasExperimentalDesignMap  or  mxs:hasDataFile	TEMPLATE DOMAIN CONFLICT: ppeo:hasDataFile has rdfs:domain ppeo:study; a reasoner would re-type this ppeo:experimental_design as ppeo:study. PPEO puts the design map on the study (string/URI). Base IRI case (PPEO.owl).
+Experimental Design	Cultural Practice	Max(1)	hasCulturalPractices	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasCulturalPractices	ppeo:study / ppeo:hasCulturalPractices	TEMPLATE DOMAIN CONFLICT: ppeo:hasCulturalPractices has rdfs:domain ppeo:study; a reasoner would re-type this ppeo:experimental_design as ppeo:study. ppeo:hasCulturalPractices has domain ppeo:study; on an experimental design it makes the reasoner type the design as a study (inconsistent with disjointness). Base IRI case (PPEO.owl).
+Experimental Design	Observation Unit Level Hierarchy 	Max(1)	hasObservationLevelHierarchy	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasObservationLevelHierarchy	ppeo:study / ppeo:hasObservationLevelHierarchy	TEMPLATE DOMAIN CONFLICT: ppeo:hasObservationLevelHierarchy has rdfs:domain ppeo:study; a reasoner would re-type this ppeo:experimental_design as ppeo:study. Domain ppeo:study. Base IRI case (PPEO.owl).
+Data File	(class)		DataFile	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#datafile	ppeo:data_file	Base IRI case: PPEO namespace is http://purl.org/ppeo/PPEO.owl# (upper-case file name). The formula CONCAT(base, LOWER(name)) yields http://purl.org/ppeo/ppeo.owl#datafile, which is not the class IRI ppeo:data_file (local names are case-sensitive; PPEO uses snake_case, SOSA/SSN use CamelCase).
+Data File	Unique Identifier	Exactly(1)	hasIdentifier	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasIdentifier	ppeo:hasIdentifier	Base IRI case (PPEO.owl).
+Data File	Link to File	Exactly(1)	hasDigitalLocation	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasDigitalLocation	ppeo:hasDigitalLocation	Base IRI case (PPEO.owl).
+Data File	Data File Description	Exactly(1)	hasDescription	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasDescription	ppeo:hasDescription	Base IRI case (PPEO.owl).
+Data File	Data File Version	Max(1)	hasVersion	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasVersion	ppeo:hasVersion	Base IRI case (PPEO.owl).
+Data File	Data Type	Max(1)	hasType	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasType	ppeo:hasType	Base IRI case (PPEO.owl).
+Data File	Part Of	Min(0)	partOf	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#partOf	ppeo:partOf	Base IRI case (PPEO.owl).
+System	(class)		System	http://www.w3.org/ns/ssn/	http://www.w3.org/ns/ssn/system	ssn:System	The formula CONCAT(base, LOWER(name)) yields http://www.w3.org/ns/ssn/system, which is not the class IRI ssn:System (local names are case-sensitive; PPEO uses snake_case, SOSA/SSN use CamelCase).
+System	System Unique Identifier	Exactly(1)	hasIdentifier	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasIdentifier	ppeo:hasIdentifier	Base IRI case (PPEO.owl).
+System	System Name	Exactly(1)	hasName	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasName	ppeo:hasName	Base IRI case (PPEO.owl).
+System	System Description	Exactly(1)	hasDescription	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasDescription	ppeo:hasDescription	Base IRI case (PPEO.owl).
+System	System Type	Min(0)	isSystemType			ppeo:hasType	Reuse ppeo:hasType (no domain) with a vocabulary IRI instead of a new isSystemType.
+System	Subsystem	Min(0)	hasSubsystem	http://www.w3.org/ns/ssn/	http://www.w3.org/ns/ssn/hasSubsystem	ssn:hasSubSystem	Case: hasSubSystem.
+System	Platform	Min(0)	isHostedBy	http://www.w3.org/ns/sosa/	http://www.w3.org/ns/sosa/isHostedBy	sosa:isHostedBy	
+System	Sensor	Min(0)	hosts	http://www.w3.org/ns/sosa/	http://www.w3.org/ns/sosa/hosts	ssn:hasSubSystem	sosa:hosts is a Platform->System relation; between systems use ssn:hasSubSystem.
+System	Location		hasLocation	http://www.w3.org/ns/ssn/	http://www.w3.org/ns/ssn/hasLocation	ppeo:hasLocation	SSN has no hasLocation; ppeo:hasLocation has no domain and can be reused (or GeoSPARQL).
+System	Input		hasImplementedInput	http://www.w3.org/ns/ssn/	http://www.w3.org/ns/ssn/hasImplementedInput	mxs:hasImplementedInput	Inferred by chain ssn:implements o ssn:hasInput; assert inputs on the procedure.
+System	Output		hasImplementedOutput	http://www.w3.org/ns/ssn/	http://www.w3.org/ns/ssn/hasImplementedOutput	mxs:hasImplementedOutput	Inferred by chain ssn:implements o ssn:hasOutput.
+System	Condition		inCondition	http://www.w3.org/ns/ssn/systems/	http://www.w3.org/ns/ssn/systems/inCondition	ssn-system:hasSystemCapability / ssn-system:inCondition	Conditions qualify a capability.
+System	Measurement Range			http://www.w3.org/ns/ssn/systems/		ssn-system:hasSystemCapability / ssn-system:hasSystemProperty (a ssn-system:MeasurementRange)	System capability: a property of the system, optionally qualified by ssn-system:inCondition.
+System	Accuracy			http://www.w3.org/ns/ssn/systems/		ssn-system:hasSystemCapability / ssn-system:hasSystemProperty (a ssn-system:Accuracy)	System capability: a property of the system, optionally qualified by ssn-system:inCondition.
+System	Detection Limit			http://www.w3.org/ns/ssn/systems/		ssn-system:hasSystemCapability / ssn-system:hasSystemProperty (a ssn-system:DetectionLimit)	System capability: a property of the system, optionally qualified by ssn-system:inCondition.
+System	Drift			http://www.w3.org/ns/ssn/systems/		ssn-system:hasSystemCapability / ssn-system:hasSystemProperty (a ssn-system:Drift)	System capability: a property of the system, optionally qualified by ssn-system:inCondition.
+System	Frequency			http://www.w3.org/ns/ssn/systems/		ssn-system:hasSystemCapability / ssn-system:hasSystemProperty (a ssn-system:Frequency)	System capability: a property of the system, optionally qualified by ssn-system:inCondition.
+System	Latency			http://www.w3.org/ns/ssn/systems/		ssn-system:hasSystemCapability / ssn-system:hasSystemProperty (a ssn-system:Latency)	System capability: a property of the system, optionally qualified by ssn-system:inCondition.
+System	Precision			http://www.w3.org/ns/ssn/systems/		ssn-system:hasSystemCapability / ssn-system:hasSystemProperty (a ssn-system:Precision)	System capability: a property of the system, optionally qualified by ssn-system:inCondition.
+System	Resolution			http://www.w3.org/ns/ssn/systems/		ssn-system:hasSystemCapability / ssn-system:hasSystemProperty (a ssn-system:Resolution)	System capability: a property of the system, optionally qualified by ssn-system:inCondition.
+System	Response Time			http://www.w3.org/ns/ssn/systems/		ssn-system:hasSystemCapability / ssn-system:hasSystemProperty (a ssn-system:ResponseTime)	System capability: a property of the system, optionally qualified by ssn-system:inCondition.
+System	Selectivity			http://www.w3.org/ns/ssn/systems/		ssn-system:hasSystemCapability / ssn-system:hasSystemProperty (a ssn-system:Selectivity)	System capability: a property of the system, optionally qualified by ssn-system:inCondition.
+System	Sensitivity			http://www.w3.org/ns/ssn/systems/		ssn-system:hasSystemCapability / ssn-system:hasSystemProperty (a ssn-system:Sensitivity)	System capability: a property of the system, optionally qualified by ssn-system:inCondition.
+Platform	(class)		Platform	http://www.w3.org/ns/ssn/	http://www.w3.org/ns/ssn/platform	sosa:Platform	The formula CONCAT(base, LOWER(name)) yields http://www.w3.org/ns/ssn/platform, which is not the class IRI sosa:Platform (local names are case-sensitive; PPEO uses snake_case, SOSA/SSN use CamelCase). Platform is sosa:Platform, not ssn:Platform.
+Platform	Platform Identifier	Exactly(1)	hasIdentifier	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasIdentifier	ppeo:hasIdentifier	Base IRI case (PPEO.owl).
+Platform	Platform Name		hasName	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasName	ppeo:hasName	Base IRI case (PPEO.owl).
+Platform	Platform Description		hasDescription	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasDescription	ppeo:hasDescription	Base IRI case (PPEO.owl).
+Platform	Platform type		isPlatformType			ppeo:hasType	
+Platform	Model		hasModel			mxs:hasModel	New term.
+Platform	Version		hasVersion	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasVersion	mxs:hasVersion	TEMPLATE DOMAIN CONFLICT: ppeo:hasVersion has rdfs:domain ppeo:data_file; a reasoner would re-type this sosa:Platform as ppeo:data_file. ppeo:hasVersion has domain ppeo:data_file. Base IRI case (PPEO.owl).
+Platform	Related Files		hasDataFile			mxs:hasDataFile	
+Sensor	(class)		Sensor	http://www.w3.org/ns/sosa/	http://www.w3.org/ns/sosa/sensor	sosa:Sensor	The formula CONCAT(base, LOWER(name)) yields http://www.w3.org/ns/sosa/sensor, which is not the class IRI sosa:Sensor (local names are case-sensitive; PPEO uses snake_case, SOSA/SSN use CamelCase).
+Sensor	Sensor Identifier		hasIdentifier	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasIdentifier	ppeo:hasIdentifier	Base IRI case (PPEO.owl).
+Sensor	Sensor Name		hasName	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasName	ppeo:hasName	Base IRI case (PPEO.owl).
+Sensor	Sensor Description		hasDescription	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasDescription	ppeo:hasDescription	Base IRI case (PPEO.owl).
+Sensor	Sensor Type		isSensorType			ppeo:hasType	
+Sensor	Model		hasModel			mxs:hasModel	New term.
+Sensor	Version		hasVersion	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasVersion	mxs:hasVersion	TEMPLATE DOMAIN CONFLICT: ppeo:hasVersion has rdfs:domain ppeo:data_file; a reasoner would re-type this sosa:Sensor as ppeo:data_file. ppeo:hasVersion has domain ppeo:data_file. Base IRI case (PPEO.owl).
+Sensor	Observation		observes	http://www.w3.org/ns/sosa/	http://www.w3.org/ns/sosa/observes	sosa:madeObservation  (observed property: sosa:observes)	sosa:observes points to an ObservableProperty, not to an observation.
+Sensor	Related Files		hasDataFile			mxs:hasDataFile	
+Observation	(class)		Observation 	http://www.w3.org/ns/sosa/	http://www.w3.org/ns/sosa/observation	sosa:Observation	The formula CONCAT(base, LOWER(name)) yields http://www.w3.org/ns/sosa/observation, which is not the class IRI sosa:Observation (local names are case-sensitive; PPEO uses snake_case, SOSA/SSN use CamelCase). Trailing space in ontology name.
+Observation	Unique Identifier	Exactly(1)	hasIdentifier	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasIdentifier	ppeo:hasIdentifier	Base IRI case (PPEO.owl).
+Observation	Study ID		partOf 	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#partOf	ppeo:partOf	Base IRI case (PPEO.owl). Trailing space in ontology name.
+Observation	System ID		madeBySystem	http://www.w3.org/ns/sosa/	http://www.w3.org/ns/sosa/madeBySystem	mxs:madeBySystem (prefer sosa:madeBySensor)	New super-property.
+Observation	FeatureOfInterest		hasFeatureOfInterest	http://www.w3.org/ns/sosa/	http://www.w3.org/ns/sosa/hasFeatureOfInterest	sosa:hasFeatureOfInterest	
+Observation	Results		hasDataFile			mxs:hasResultDataFile  or  sosa:hasSimpleResult	
+Observation	Observed Property		ObservedProperty	http://www.w3.org/ns/sosa/	http://www.w3.org/ns/sosa/ObservedProperty	sosa:observedProperty	Case: observedProperty.
+Observation Unit	(class)		ObservationUnit	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#observationunit	ppeo:observation_unit	Base IRI case: PPEO namespace is http://purl.org/ppeo/PPEO.owl# (upper-case file name). The formula CONCAT(base, LOWER(name)) yields http://purl.org/ppeo/ppeo.owl#observationunit, which is not the class IRI ppeo:observation_unit (local names are case-sensitive; PPEO uses snake_case, SOSA/SSN use CamelCase).
+Observation Unit	Unique Identifier	Exactly(1)	hasIdentifier	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasIdentifier	ppeo:hasIdentifier	Base IRI case (PPEO.owl).
+Observation Unit	Observation ID	Min(0)	partOf	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#partOf	ppeo:isSubjectOfObservation	Direction: an observation has the unit as subject; the unit is not part of the observation. Base IRI case (PPEO.owl).
+Observation Unit	Study ID	Min(0)	partOf 	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#partOf	ppeo:partOf	Base IRI case (PPEO.owl). Trailing space in ontology name.
+Observation Unit	Observation Unit Description		hasDescription	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasDescription	ppeo:hasDescription	Base IRI case (PPEO.owl).
+Observation Unit	Observation Unit external ID		hasExternalIdentifier	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasExternalIdentifier	ppeo:hasExternalIdentifier	Base IRI case (PPEO.owl).
+Observation Unit	Spatial Distribution		hasSpatialDistribution	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasSpatialDistribution	ppeo:hasSpatialDistribution	Base IRI case (PPEO.owl).
+Observation Unit	Spatial Distribution Type		hasSpatialDistributionType	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasSpatialDistributionType	ppeo:hasSpatialDistribution / ppeo:hasSpatialDistributionType	TEMPLATE DOMAIN CONFLICT: ppeo:hasSpatialDistributionType has rdfs:domain ppeo:spatial_distribution; a reasoner would re-type this ppeo:observation_unit as ppeo:spatial_distribution. Base IRI case (PPEO.owl).
+Observation Unit	Observation Unit Type		hasType	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasType	ppeo:hasObservationLevel	MIAPPE 'observation unit type' is the observation level. Base IRI case (PPEO.owl).
+Observation Unit	Experimental Factor			http://purl.org/ppeo/ppeo.owl#		ppeo:hasFactorValue	Base IRI case (PPEO.owl).
+Observed Variable	(class)		ObservedVariable	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#observedvariable	ppeo:observed_variable	Base IRI case: PPEO namespace is http://purl.org/ppeo/PPEO.owl# (upper-case file name). The formula CONCAT(base, LOWER(name)) yields http://purl.org/ppeo/ppeo.owl#observedvariable, which is not the class IRI ppeo:observed_variable (local names are case-sensitive; PPEO uses snake_case, SOSA/SSN use CamelCase).
+Observed Variable	Variable Identifier		hasIdentifier	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasIdentifier	ppeo:hasIdentifier	Base IRI case (PPEO.owl).
+Observed Variable	Variable Name			http://purl.org/ppeo/ppeo.owl#		ppeo:hasName	Base IRI case (PPEO.owl).
+Observed Variable	Variable Accession Number					ppeo:hasExternalIdentifier	
+Observed Variable	Trait					ppeo:hasTrait / ppeo:hasName	
+Observed Variable	Trait Entity					(not in PPEO)	Crop Ontology entity/characteristic split has no PPEO property; candidate for an mxs extension.
+Observed Variable	Trait Entity Accession Number					(not in PPEO)	
+Observed Variable	Trait Characteristics					(not in PPEO)	
+Observed Variable	Trait Characteristic Accession number					(not in PPEO)	
+Observed Variable	Trait accession number					ppeo:hasTrait / ppeo:hasExternalIdentifier	
+Observed Variable	Method					ppeo:hasMethod / ppeo:hasName	
+Observed Variable	Method accession number					ppeo:hasMethod / ppeo:hasExternalIdentifier	
+Observed Variable	Method description					ppeo:hasMethod / ppeo:hasDescription	
+Observed Variable	Reference associated to the method					ppeo:hasMethod / ppeo:hasAssociatedPublication	
+Observed Variable	Scale					ppeo:hasScale / ppeo:hasName	
+Observed Variable	Scale accession number					ppeo:hasScale / ppeo:hasExternalIdentifier	
+Observed Variable	Time scale					ppeo:hasTimeScale	
+Experimental Factor	(class)		Factor	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#factor	ppeo:factor	Base IRI case: PPEO namespace is http://purl.org/ppeo/PPEO.owl# (upper-case file name).
+Experimental Factor	Unique Identifier		hasIdentifier	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasIdentifier	ppeo:hasIdentifier	Base IRI case (PPEO.owl).
+Experimental Factor	Study ID		partOf 			^ppeo:hasFactor	PPEO links study -> factor; use the inverse direction. Trailing space in ontology name.
+Experimental Factor	Experimental Factor Type					ppeo:hasType	
+Experimental Factor	Experimental Factor Description					ppeo:hasDescription	
+Experimental Factor	Experimental Factor Value					ppeo:hasModality / ppeo:hasValue	
+Experimental Factor	Data Files					mxs:hasDataFile	
+Sample	(class)		Sample	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#sample	ppeo:sample	Base IRI case: PPEO namespace is http://purl.org/ppeo/PPEO.owl# (upper-case file name).
+Sample	Sample ID		hasIdentifier	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasIdentifier	ppeo:hasIdentifier	Base IRI case (PPEO.owl).
+Sample	Plant structure development stage					ppeo:hasPlantStructureDevelopmentStage	
+Sample	Plant anatomical entity					ppeo:hasPlantAnatomicalEntity	
+Sample	Sample description					ppeo:hasDescription	
+Sample	Collection date					ppeo:hasCollectionDate	
+Sample	Sample external ID					ppeo:hasExternalIdentifier	
+Biological Material	(class)		BiologicalMaterial	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#biologicalmaterial	ppeo:biological_material	Base IRI case: PPEO namespace is http://purl.org/ppeo/PPEO.owl# (upper-case file name). The formula CONCAT(base, LOWER(name)) yields http://purl.org/ppeo/ppeo.owl#biologicalmaterial, which is not the class IRI ppeo:biological_material (local names are case-sensitive; PPEO uses snake_case, SOSA/SSN use CamelCase).
+Biological Material	Biological material ID		hasIdentifier	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasIdentifier	ppeo:hasIdentifier	Base IRI case (PPEO.owl).
+Biological Material	Biological material external ID					ppeo:hasExternalIdentifier	
+Biological Material	Organism					ppeo:hasTaxonIdentifier	
+Biological Material	Genus					ppeo:hasGenus	
+Biological Material	Species					ppeo:hasSpecies	
+Biological Material	Infraspecific name					ppeo:hasInfraspecificName	
+Biological Material	Biological material latitude					ppeo:hasLocation / ppeo:hasLatitude	ppeo:hasLatitude has domain ppeo:location; state it on a ppeo:GPS_location.
+Biological Material	Biological material longitude					ppeo:hasLocation / ppeo:hasLongitude	Domain ppeo:location.
+Biological Material	Biological material altitude					ppeo:hasLocation / ppeo:hasAltitude	Domain ppeo:location.
+Biological Material	Biological material coordinates uncertainty					ppeo:hasLocation / ppeo:hasUncertainty	Domain ppeo:location.
+Biological Material	Biological material preprocessing					ppeo:hasPreprocessing	
+Biological Material	Material source ID (Holding institute/stock centre, accession)					ppeo:hasMaterialSource / ppeo:hasMaterialIdentifier	
+Biological Material	Material source DOI					ppeo:hasMaterialSource / ppeo:hasDOI	
+Biological Material	Material source accession number					ppeo:hasGermplasmAccessionNumber	
+Biological Material	Material source accession name					ppeo:hasMaterialSource / ppeo:hasName	
+Biological Material	Material source institute code					ppeo:hasMaterialSource / ppeo:hasExternalIdentifier	ppeo:hasInstituteCode has domain ppeo:institution; not usable on a material source.
+Biological Material	Material source institute name					ppeo:hasMaterialSource / ppeo:hasDescription	PPEO has no holding-institute link for material sources.
+Biological Material	Material source other identifiers					ppeo:hasMaterialSource / ppeo:hasExternalIdentifier	
+Biological Material	Material source latitude					ppeo:hasMaterialSource / ppeo:hasLocation / ppeo:hasLatitude	
+Biological Material	Material source longitude					ppeo:hasMaterialSource / ppeo:hasLocation / ppeo:hasLongitude	
+Biological Material	Material source altitude					ppeo:hasMaterialSource / ppeo:hasLocation / ppeo:hasAltitude	
+Biological Material	Material source coordinates uncertainty					ppeo:hasMaterialSource / ppeo:hasLocation / ppeo:hasUncertainty	
+Biological Material	Material source description					ppeo:hasMaterialSource / ppeo:hasDescription	
+Event	(class)		Event	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#event	ppeo:event	Base IRI case: PPEO namespace is http://purl.org/ppeo/PPEO.owl# (upper-case file name).
+Event	Event ID		hasIdentifier	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasIdentifier	ppeo:hasIdentifier	Base IRI case (PPEO.owl).
+Event	Event type					ppeo:hasType	
+Event	Event accession number					ppeo:hasExternalIdentifier	
+Event	Event description					ppeo:hasDescription	
+Event	Event date					ppeo:hasDateTime	
+Environment	(class)			http://purl.org/ppeo/ppeo.owl#		ppeo:environment	Base IRI case: PPEO namespace is http://purl.org/ppeo/PPEO.owl# (upper-case file name).
+Environment	Unique Identifier		hasIdentifier	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasIdentifier	ppeo:hasIdentifier	Base IRI case (PPEO.owl).
+Environment	Study		partOf	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#partOf	^ppeo:hasEnvironment	Template note says INVERSE hasEnvironment; correct. Base IRI case (PPEO.owl).
+Environment	Environment parameter		hasEnvironmentParameter	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasEnvironmentParameter	ppeo:hasEnvironmentParameter / ppeo:hasName	Base IRI case (PPEO.owl).
+Environment	Environment parameter Value		hasValue	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasValue	ppeo:hasEnvironmentParameter / ppeo:hasValue	Base IRI case (PPEO.owl).
+Environment	Data Files	Min(0)	hasDataFile	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasDataFile	mxs:hasDataFile	TEMPLATE DOMAIN CONFLICT: ppeo:hasDataFile has rdfs:domain ppeo:study; a reasoner would re-type this ppeo:environment as ppeo:study. Base IRI case (PPEO.owl).
+Person	(class)	Min(1)	Person	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#person	ppeo:person	Base IRI case: PPEO namespace is http://purl.org/ppeo/PPEO.owl# (upper-case file name).
+Person	Person Unique Identifier	Exactly(1)	hasIdentifier	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasIdentifier	ppeo:hasIdentifier	Base IRI case (PPEO.owl).
+Person	Person Name	Exactly(1)	hasName	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasName	ppeo:hasName	Base IRI case (PPEO.owl).
+Person	ORCID	Min(0)	hasORCID	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasORCID	mxs:hasORCID	Not in PPEO although the template lists PPEO as base. Base IRI case (PPEO.owl).
+Person	Person Email	Min(0)	hasEmailContact	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasEmailContact	ppeo:hasEmailContact	Base IRI case (PPEO.owl).
+Person	Role	Min(0)	hasRole	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasRole	ppeo:hasRole	Base IRI case (PPEO.owl).
+Person	Affiliation	Min(1)	hasAffiliation	http://purl.org/ppeo/ppeo.owl#	http://purl.org/ppeo/ppeo.owl#hasAffiliation	ppeo:hasAffiliation	Base IRI case (PPEO.owl).
+Procedure NOT IMPLEMENTED YET	(class)					sosa:Procedure	
+Procedure NOT IMPLEMENTED YET	Unique Identifier					ppeo:hasIdentifier	
+Procedure NOT IMPLEMENTED YET	Procedure Description					ppeo:hasDescription	
+Procedure NOT IMPLEMENTED YET	Procedure Pipeline					mxs:hasDataFile (workflow file, e.g. CWL/RO-Crate)	Candidate for a future link to a workflow description.
+Procedure NOT IMPLEMENTED YET	Input					ssn:hasInput	
+Procedure NOT IMPLEMENTED YET	Output					ssn:hasOutput	
+Procedure NOT IMPLEMENTED YET	System 					ssn:implementedBy	
+Procedure NOT IMPLEMENTED YET	Used By					^sosa:usedProcedure	
+Feature Of Interest	(class)					sosa:FeatureOfInterest	
+Feature Of Interest	Unique Identifier		hasIdentifier			ppeo:hasIdentifier	

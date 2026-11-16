@@ -1,0 +1,40 @@
+@prefix ex:    <https://example.org/miafpe-demo-invalid/> .
+@prefix mxs:   <https://github.com/gryvity/MIAFPE/tree/master/ontology/miappexsosa.owl#> .
+@prefix ppeo:  <http://purl.org/ppeo/PPEO.owl#> .
+@prefix sosa:  <http://www.w3.org/ns/sosa/> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+# Logically consistent (OWL accepts it), but violates the MIAFPE profile.
+# Each block lists the SHACL rule it breaks.
+
+ex:inv1 a ppeo:investigation ;
+    ppeo:hasIdentifier "INV-X" ; ppeo:hasName "Broken example" ;
+    mxs:hasVersion "1.0" ; mxs:hasMIAFPEVersion "0.1.0" ; ppeo:hasMIAPPEVersion "1.1" ;
+    ppeo:hasPart ex:study1 .
+
+# no title; end date before start date
+ex:study1 a ppeo:study ;
+    ppeo:hasIdentifier "STU-X" ;
+    ppeo:hasStartDateTime "2026-07-01T00:00:00Z"^^xsd:dateTime ;
+    ppeo:hasEndDateTime "2026-03-01T00:00:00Z"^^xsd:dateTime ;
+    ppeo:partOf ex:inv1 ;
+    ppeo:hasContactInstitution ex:inst1 ; ppeo:hasLocation ex:site1 ; ppeo:hasExperimentalDesign ex:design1 ;
+    ppeo:hasGrowthFacility ex:gf1 ; ppeo:hasObservationUnitDescription "plots" .
+
+# latitude without longitude; lower-case country code
+ex:site1 a ppeo:location ; ppeo:hasName "Site" ; ppeo:hasCountry ex:de ; ppeo:hasLatitude "50.9"^^xsd:float .
+ex:de a ppeo:country ; ppeo:hasName "Germany" ; ppeo:hasCountryCode "de" .
+
+ex:inst1 a ppeo:institution ; ppeo:hasIdentifier "I-X" ; ppeo:hasName "Institute" ; ppeo:hasLocation ex:site1 .
+ex:design1 a ppeo:experimental_design ; ppeo:hasIdentifier "D-X" ; ppeo:hasDescription "RCBD" .
+ex:gf1 a ppeo:growth_facility ; ppeo:hasDescription "field" .
+
+# ORCID written without the https://orcid.org/ prefix
+ex:person1 a ppeo:person ; ppeo:hasIdentifier "P-X" ; ppeo:hasName "B. Example" ;
+    mxs:hasORCID "0000-0002-1825-0097"^^xsd:anyURI ; ppeo:hasAffiliation ex:inst1 .
+
+# sensor observation without result time, without study and without a result
+ex:obs1 a sosa:Observation ; ppeo:hasIdentifier "O-X" ;
+    sosa:hasFeatureOfInterest ex:gf1 ; sosa:observedProperty ex:prop1 ; sosa:madeBySensor ex:sensor1 .
+ex:sensor1 a sosa:Sensor ; ppeo:hasIdentifier "S-X" ; ppeo:hasName "Probe" ; ppeo:hasDescription "PT100" .
+ex:prop1 a sosa:ObservableProperty .
